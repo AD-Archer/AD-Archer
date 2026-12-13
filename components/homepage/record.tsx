@@ -33,7 +33,11 @@ export default function Record() {
                     alt={item.imageAlt}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    className={item.image.includes('logo') ? 'object-contain p-8' : 'object-cover'}
+                    className={
+                      item.imageFit === 'contain' || item.image.includes('logo')
+                        ? 'object-contain p-6'
+                        : 'object-cover'
+                    }
                   />
                 </div>
                 <figcaption className="px-4 py-5 md:px-6">

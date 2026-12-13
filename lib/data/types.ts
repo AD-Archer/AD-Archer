@@ -98,6 +98,7 @@ export type Highlight = {
   image: string;
   imageAlt: string;
   href: string;
+  imageFit?: 'cover' | 'contain';
 };
 
 export type Skill = {

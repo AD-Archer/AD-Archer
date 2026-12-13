@@ -20,9 +20,11 @@ export const highlights: Highlight[] = [
   {
     title: 'Phantom',
     detail: 'Lead organizer. A 3-day coding escape room for teens.',
-    image: '/images/programs/phantom.jpg',
-    imageAlt: 'Ink floor plan of a row house with a red thread through the rooms',
-    href: 'https://phantom.hackclub.com',
+    // Other Phantom still: /images/programs/phantom-wordmark.jpg
+    image: '/images/programs/phantom-hero.jpg',
+    imageAlt: 'Hack Club Phantom poster with the Liberty Bell',
+    href: 'https://www.youtube.com/watch?v=ZgY0B-ltPhQ',
+    imageFit: 'contain',
   },
   {
     title: 'Valedictorian speech',
