@@ -67,8 +67,7 @@ export default function PublicationsPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <p className="kicker mb-3">Writing</p>
-          <h1 className="mb-4 text-5xl md:text-7xl">Publications &amp; Mentions</h1>
+ <h1 className="mb-4 text-5xl md:text-7xl">Publications &amp; Mentions</h1>
           <p className="mb-8 max-w-[640px] text-muted-foreground">
             A collection of articles, mentions, technical writing, and project demos where I&apos;ve
             been featured or documented my work.

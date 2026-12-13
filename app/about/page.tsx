@@ -17,8 +17,7 @@ export default function AboutPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <p className="kicker mb-3">About</p>
-          <h1 className="mb-4 text-5xl md:text-7xl">About Me</h1>
+ <h1 className="mb-4 text-5xl md:text-7xl">About Me</h1>
           <p className="max-w-[640px] text-muted-foreground">
             Get to know more about my background, experience, and what drives me as a developer.
           </p>
@@ -89,8 +88,7 @@ export default function AboutPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <p className="kicker mb-3">Journey</p>
-          <h2 className="mb-6 text-4xl md:text-5xl">My Journey</h2>
+ <h2 className="mb-6 text-4xl md:text-5xl">My Journey</h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
             <div className="surface bg-card p-6">
@@ -183,7 +181,6 @@ export default function AboutPage() {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="relative text-center"
         >
-          <p className="kicker mb-3">Let&#39;s team up</p>
           <h2 className="mb-4 text-4xl md:text-5xl">Let&#39;s Work Together</h2>
           <p className="text-muted-foreground max-w-[800px] mx-auto mb-6">
             I&#39;m always open to discussing new projects, creative ideas, or opportunities to be

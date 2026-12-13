@@ -55,8 +55,7 @@ export default function ProjectsPage() {
             transition={{ duration: 0.5 }}
             className="w-full"
           >
-            <p className="kicker mb-3">Work</p>
-            <h1 className="mb-4 text-5xl md:text-7xl">All Projects</h1>
+ <h1 className="mb-4 text-5xl md:text-7xl">All Projects</h1>
             <p className="mb-8 max-w-[640px] text-muted-foreground">
               Browse through my complete portfolio of projects. Use the search and filters below to
               find specific types of projects.
@@ -139,9 +138,8 @@ export default function ProjectsPage() {
                   delay: isLoaded ? index * 0.03 : 0, // Adjusted delay for smoother effect
                 }}
                 layout
-                whileHover={{ y: -4 }}
               >
-                <Card className="surface surface-hover flex h-full flex-col overflow-hidden">
+                <Card className="flex h-full flex-col overflow-hidden border-0 bg-transparent shadow-none">
                   <div className="group relative aspect-video overflow-hidden bg-muted">
                     {project.slug ? (
                       <Link
@@ -154,7 +152,7 @@ export default function ProjectsPage() {
                           alt={project.title}
                           fill
                           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="object-contain transition-transform duration-500 group-hover:scale-105"
+                          className="object-cover"
                         />
                       </Link>
                     ) : project.link ? (
@@ -170,7 +168,7 @@ export default function ProjectsPage() {
                           alt={project.title}
                           fill
                           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="object-contain transition-transform duration-500 group-hover:scale-105"
+                          className="object-cover"
                         />
                       </Link>
                     ) : project.github ? (
@@ -186,7 +184,7 @@ export default function ProjectsPage() {
                           alt={project.title}
                           fill
                           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="object-contain transition-transform duration-500 group-hover:scale-105"
+                          className="object-cover"
                         />
                       </Link>
                     ) : (
@@ -195,13 +193,8 @@ export default function ProjectsPage() {
                         alt={project.title}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-contain transition-transform duration-300"
+                        className="object-cover"
                       />
-                    )}
-                    {project.featured && (
-                      <div className="absolute left-3 top-3 bg-background/90 px-2 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-primary backdrop-blur-sm">
-                        Featured
-                      </div>
                     )}
                   </div>
                   <CardHeader>

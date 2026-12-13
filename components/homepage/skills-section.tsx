@@ -73,7 +73,6 @@ export default function SkillsSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <p className="kicker mb-3">Practice</p>
             <h2 className="mb-4 text-4xl md:text-6xl">Skills & Education</h2>
             <p className="max-w-[640px] text-muted-foreground">
               My technical expertise, certifications, and educational background.
@@ -336,7 +335,6 @@ export default function SkillsSection() {
           className="mt-16"
         >
           <div className="mb-8 flex flex-col items-start">
-            <p className="kicker mb-3">Experience</p>
             <h2 className="mb-4 text-4xl md:text-5xl">Professional Experience</h2>
             <p className="max-w-[640px] text-muted-foreground">
               My career journey and professional achievements.

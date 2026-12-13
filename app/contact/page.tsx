@@ -20,8 +20,7 @@ export default function ContactPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <p className="kicker mb-3">Contact</p>
-          <h1 className="mb-4 text-5xl text-foreground md:text-7xl">Get In Touch</h1>
+ <h1 className="mb-4 text-5xl text-foreground md:text-7xl">Get In Touch</h1>
           <p className="max-w-[640px] text-lg text-muted-foreground">
             Have a project in mind, want to collaborate, or hire? Feel free to reach out!
           </p>

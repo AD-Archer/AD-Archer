@@ -121,7 +121,6 @@ function GithubStats() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <p className="kicker mb-3">In the open</p>
             <h2 className="mb-4 text-4xl md:text-6xl">GitHub Activity</h2>
             <p className="max-w-[640px] text-muted-foreground">
               Check out my open source contributions and coding activity on GitHub.
