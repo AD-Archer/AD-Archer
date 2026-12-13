@@ -50,6 +50,24 @@ export const projects: Project[] = [
     showVideoInPublications: false,
   },
   {
+    id: '33',
+    title: 'Stardance',
+    description:
+      'Online Hack Club hackathon with NASA, AMD, and GitHub. I managed a 40-person review team and helped fulfill prizes for teens worldwide.',
+    image: '/images/programs/stardance.jpg',
+    tags: ['events'],
+    slug: 'stardance',
+    link: 'https://stardance.hackclub.com',
+    featured: false,
+    features: [
+      'Organizer',
+      '83,000 teens',
+      '131,600 project hours',
+      '40-person review team',
+      'NASA, AMD, and GitHub',
+    ],
+  },
+  {
     id: '30',
     title: 'Headgame',
     description:
