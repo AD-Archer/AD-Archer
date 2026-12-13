@@ -4,6 +4,52 @@ import { technologyColors } from './constants';
 // Add `disabled: true` to any project below to hide it from the public portfolio.
 export const projects: Project[] = [
   {
+    id: '31',
+    title: 'Phantom',
+    description:
+      'Hack Club hackathon I lead. Teens build for 50 hours, then fly to a 3-day coding escape room in Philadelphia.',
+    image: '/images/programs/phantom-hero.jpg',
+    tags: ['events'],
+    slug: 'phantom',
+    link: 'https://phantom.hackclub.com',
+    featured: false,
+    features: [
+      'Lead organizer',
+      '7,000 users across 55+ countries',
+      '500 daily active users',
+      '60 teens in Philadelphia, February 12–14, 2027',
+    ],
+    video: {
+      url: 'https://www.youtube.com/watch?v=ZgY0B-ltPhQ',
+      title: 'Phantom',
+      provider: 'youtube',
+    },
+    showVideoInPublications: false,
+  },
+  {
+    id: '32',
+    title: 'Capitol',
+    description:
+      'Hack Club hackathon I organized in Washington, D.C. I secured the funding, partners, and venues.',
+    image: '/images/programs/capitol-poster.jpg',
+    tags: ['events'],
+    slug: 'capitol',
+    link: 'https://www.youtube.com/watch?v=l9gf5qXfLrE',
+    featured: false,
+    features: [
+      'Organizer',
+      '36-hour hackathon in Washington, D.C.',
+      'October 16–18',
+      'Funding, partners, and venues',
+    ],
+    video: {
+      url: 'https://www.youtube.com/watch?v=l9gf5qXfLrE',
+      title: 'Capitol',
+      provider: 'youtube',
+    },
+    showVideoInPublications: false,
+  },
+  {
     id: '30',
     title: 'Headgame',
     description:

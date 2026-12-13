@@ -32,6 +32,11 @@ export default function ProjectsPage() {
     );
   }
 
+  filteredProjects = [
+    ...filteredProjects.filter(project => project.tags.includes('events')),
+    ...filteredProjects.filter(project => !project.tags.includes('events')),
+  ];
+
   const toggleTag = (tagId: string) => {
     setSelectedTags(prev =>
       prev.includes(tagId) ? prev.filter(t => t !== tagId) : [...prev, tagId]
@@ -119,7 +124,7 @@ export default function ProjectsPage() {
                           alt={project.title}
                           fill
                           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="object-cover"
+                          className={project.tags.includes('events') ? 'object-contain' : 'object-cover'}
                         />
                       </Link>
                     ) : project.link ? (
@@ -135,7 +140,7 @@ export default function ProjectsPage() {
                           alt={project.title}
                           fill
                           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="object-cover"
+                          className={project.tags.includes('events') ? 'object-contain' : 'object-cover'}
                         />
                       </Link>
                     ) : project.github ? (
@@ -151,7 +156,7 @@ export default function ProjectsPage() {
                           alt={project.title}
                           fill
                           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="object-cover"
+                          className={project.tags.includes('events') ? 'object-contain' : 'object-cover'}
                         />
                       </Link>
                     ) : (
@@ -160,7 +165,7 @@ export default function ProjectsPage() {
                         alt={project.title}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover"
+                        className={project.tags.includes('events') ? 'object-contain' : 'object-cover'}
                       />
                     )}
                   </div>

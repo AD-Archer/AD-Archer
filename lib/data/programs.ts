@@ -43,10 +43,11 @@ export const hackClubPrograms: HackClubProgram[] = [
   {
     name: 'Capitol',
     role: 'Organizer',
-    image: '/images/programs/capitol.jpg',
-    imageAlt: 'Line drawing of a capitol dome',
+    href: 'https://www.youtube.com/watch?v=l9gf5qXfLrE',
+    image: '/images/programs/capitol-poster.jpg',
+    imageAlt: 'Hack Club Capitol poster for a 36-hour hackathon in Washington, D.C.',
     summary: 'Secured the funding, partners, and venues that let the hackathon happen.',
-    detail: 'Funding, partners, and venues',
+    detail: '36-hour hackathon in Washington, D.C. · October 16–18',
     stats: [],
   },
 ];
