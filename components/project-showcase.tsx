@@ -5,7 +5,6 @@ import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { withClientSide } from '../app/contact/components/client-component';
 import ProjectDemoDialog from '@/app/projects/components/project-demo-dialog';
 
 function ProjectShowcase() {
@@ -94,4 +93,4 @@ function ProjectShowcase() {
   );
 }
 
-export default withClientSide(ProjectShowcase, { loadingType: 'card' });
+export default ProjectShowcase;

@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Github, Linkedin, Mail, MapPin, AlertCircle, IdCard } from 'lucide-react';
 import Link from 'next/link';
@@ -8,7 +7,6 @@ import AnimatedContactForm from './components/animated-contact-form';
 import { useState } from 'react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import Image from 'next/image';
-import SitePhoto from '@/components/site-photo';
 
 export default function ContactPage() {
   const [showFallback, setShowFallback] = useState(false);
@@ -16,36 +14,25 @@ export default function ContactPage() {
   return (
     <div className="container px-4 py-16 md:px-6 md:py-24">
       <div className="mb-10 grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_240px]">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
- <h1 className="mb-4 text-5xl text-foreground md:text-7xl">Get In Touch</h1>
+        <div>
+          <h1 className="mb-4 text-5xl text-foreground md:text-7xl">Get In Touch</h1>
           <p className="max-w-[640px] text-lg text-muted-foreground">
             Have a project in mind, want to collaborate, or hire? Feel free to reach out!
           </p>
-        </motion.div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="flex flex-col items-start"
-        >
-          <div className="relative h-48 w-40 overflow-hidden rounded-3xl border border-white/10 md:h-56 md:w-48">
+        <div className="flex flex-col items-start">
+          <div className="relative h-72 w-56 overflow-hidden md:h-80 md:w-64">
             <Image
               src="/images/antonioarcher.webp"
               alt="Antonio Archer"
               fill
-              sizes="192px"
-              className="object-cover"
+              sizes="256px"
+              className="object-cover object-[center_18%]"
               priority
             />
           </div>
-          <motion.a
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
+          <a
             href="https://s.blinq.me/z9wgm5sYJfBo43d4NS0y?n=Antonio&bs=iw&ida_v=control"
             target="_blank"
             rel="noopener noreferrer"
@@ -54,20 +41,15 @@ export default function ContactPage() {
           >
             <IdCard className="h-4 w-4" />
             <span>Add Me To Your Contacts</span>
-          </motion.a>
+          </a>
           <p className="mt-2 max-w-sm text-xs text-muted-foreground md:text-sm">
             Save my digital card so you always have my latest details.
           </p>
-        </motion.div>
+        </div>
       </div>
 
-      <SitePhoto
-        src="/images/site/night-desk.jpg"
-        alt="A notebook, pencil, and cup on a wooden table by a window at night"
-      />
-
       {showFallback && (
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
+        <div className="mb-8">
           <Alert variant="destructive" className="border-2">
             <AlertCircle className="h-5 w-5" />
             <AlertTitle>Email Service Issue</AlertTitle>
@@ -79,18 +61,13 @@ export default function ContactPage() {
               or use one of the contact methods below.
             </AlertDescription>
           </Alert>
-        </motion.div>
+        </div>
       )}
 
       {/* Two-column layout for form and contact info */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
         {/* Contact Form */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="relative"
-        >
+        <div className="relative">
           <Card className="surface h-full">
             <CardHeader>
               <CardTitle className="text-2xl">Send a Message</CardTitle>
@@ -102,15 +79,10 @@ export default function ContactPage() {
               <AnimatedContactForm onError={() => setShowFallback(true)} />
             </CardContent>
           </Card>
-        </motion.div>
+        </div>
 
         {/* Contact Information */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="relative"
-        >
+        <div className="relative">
           <Card className="surface h-full">
             <CardHeader>
               <CardTitle className="text-2xl">Connect With Me</CardTitle>
@@ -175,7 +147,7 @@ export default function ContactPage() {
               </div>
             </CardContent>
           </Card>
-        </motion.div>
+        </div>
       </div>
     </div>
   );

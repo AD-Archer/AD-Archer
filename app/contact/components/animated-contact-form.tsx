@@ -1,7 +1,5 @@
 'use client';
 
-import { withClientSide } from './client-component';
-import { motion } from 'framer-motion';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
@@ -89,12 +87,7 @@ function AnimatedContactForm({ onError }: AnimatedContactFormProps) {
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="max-w-md w-full mx-auto"
-    >
+    <div className="mx-auto w-full max-w-md">
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
           <FormField
@@ -170,8 +163,8 @@ function AnimatedContactForm({ onError }: AnimatedContactFormProps) {
           </Button>
         </form>
       </Form>
-    </motion.div>
+    </div>
   );
 }
 
-export default withClientSide(AnimatedContactForm, { loadingType: 'default' });
+export default AnimatedContactForm;

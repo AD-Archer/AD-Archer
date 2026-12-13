@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -100,15 +99,10 @@ export default function Header() {
         </div>
       </div>
 
-      <AnimatePresence>
-        {isOpen && (
-          <motion.nav
+      {isOpen ? (
+          <nav
             id="mobile-nav"
             aria-label="Mobile"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
             className="overflow-hidden border-t border-border bg-background lg:hidden"
           >
             <div className="container flex flex-col py-4">
@@ -129,9 +123,8 @@ export default function Header() {
                 );
               })}
             </div>
-          </motion.nav>
-        )}
-      </AnimatePresence>
+          </nav>
+      ) : null}
     </header>
   );
 }
