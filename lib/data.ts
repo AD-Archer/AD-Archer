@@ -34,10 +34,10 @@ export const highlights: Highlight[] = [
     href: '/publications/valedictorian-speech',
   },
   {
-    title: 'Headgame',
-    detail: 'A party game played from your phone',
-    image: 'https://headgame.adarcher.app/images/logo.png',
-    imageAlt: 'Headgame logo',
-    href: '/projects/headgame',
+    title: 'RustySound',
+    detail: 'A music player for your own server',
+    image: '/images/projects/rustysound/desktop/main.webp',
+    imageAlt: 'RustySound album library',
+    href: '/projects/rustysound',
   },
 ];
