@@ -64,17 +64,18 @@ export default function SkillsSection() {
   };
 
   return (
-    <section id="skills" className="py-16 scroll-mt-16 bg-muted/30">
+    <section id="skills" className="scroll-mt-20 border-t border-border bg-muted/30 py-16 md:py-24">
       <div className="container px-4 md:px-6">
-        <div className="flex flex-col items-center text-center mb-12">
+        <div className="mb-12 flex flex-col items-start">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <h2 className="text-3xl md:text-5xl font-bold mb-4">Skills & Education</h2>
-            <p className="text-muted-foreground max-w-[800px]">
+            <p className="kicker mb-3">04 / Practice</p>
+            <h2 className="mb-4 text-4xl md:text-6xl">Skills & Education</h2>
+            <p className="max-w-[640px] text-muted-foreground">
               My technical expertise, certifications, and educational background.
             </p>
           </motion.div>
@@ -97,7 +98,7 @@ export default function SkillsSection() {
               </CardHeader>
               <CardContent>
                 <Tabs defaultValue="backend">
-                  <TabsList className="grid grid-cols-5 gap-2 mb-6">
+                  <TabsList className="mb-6 grid h-auto w-full grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-5">
                     <TabsTrigger value="backend">Backend</TabsTrigger>
                     <TabsTrigger value="frontend">Frontend</TabsTrigger>
                     <TabsTrigger value="tools">Tools</TabsTrigger>
@@ -334,9 +335,10 @@ export default function SkillsSection() {
           transition={{ duration: 0.5 }}
           className="mt-16"
         >
-          <div className="flex flex-col items-center text-center mb-8">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Professional Experience</h2>
-            <p className="text-muted-foreground max-w-[800px]">
+          <div className="mb-8 flex flex-col items-start">
+            <p className="kicker mb-3">05 / Experience</p>
+            <h2 className="mb-4 text-4xl md:text-5xl">Professional Experience</h2>
+            <p className="max-w-[640px] text-muted-foreground">
               My career journey and professional achievements.
             </p>
           </div>

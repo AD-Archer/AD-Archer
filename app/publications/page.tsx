@@ -60,24 +60,24 @@ export default function PublicationsPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-muted/50 to-background">
-      <div className="container px-4 md:px-6 py-16">
+    <div className="relative min-h-screen">
+      <div className="container px-4 py-16 md:px-6 md:py-24">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="text-center"
         >
-          <h1 className="text-4xl md:text-6xl font-bold mb-4">Publications &amp; Mentions</h1>
-          <p className="text-muted-foreground max-w-[800px] mb-8 mx-auto">
+          <p className="kicker mb-3">Writing</p>
+          <h1 className="mb-4 text-5xl md:text-7xl">Publications &amp; Mentions</h1>
+          <p className="mb-8 max-w-[640px] text-muted-foreground">
             A collection of articles, mentions, technical writing, and project demos where I&apos;ve
             been featured or documented my work.
           </p>
         </motion.div>
 
         <Tabs value={selectedCategory} onValueChange={setSelectedCategory} className="mb-6">
-          <div className="flex justify-center">
-            <TabsList>
+          <div className="flex justify-start overflow-x-auto">
+            <TabsList className="h-auto w-max">
               {categories.map(cat => (
                 <TabsTrigger key={cat} value={cat}>
                   {cat}
@@ -124,9 +124,9 @@ export default function PublicationsPage() {
                 exit={{ opacity: 0, y: 20 }}
                 transition={{ duration: 0.2, delay: isLoaded ? index * 0.05 : 0 }}
                 layout
-                whileHover={{ scale: 1.02 }}
+                whileHover={{ y: -4 }}
               >
-                <Card className="overflow-hidden h-full flex flex-col">
+                <Card className="surface surface-hover flex h-full flex-col overflow-hidden">
                   <Link
                     href={pub.link}
                     target="_blank"

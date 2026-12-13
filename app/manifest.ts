@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
   'Portfolio website for Antonio Archer, a software developer and DevOps engineer from Philadelphia showcasing projects, skills, and contact information',
     start_url: '/',
     display: 'standalone',
-    background_color: '#ffffff',
-    theme_color: '#3b82f6',
+    background_color: '#0d1210',
+    theme_color: '#f2643a',
     icons: [
       {
         src: '/icons/logo.webp',

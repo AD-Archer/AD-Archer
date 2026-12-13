@@ -1,117 +1,111 @@
 'use client';
 
-import type React from 'react';
-import { useRef, useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import { Zap, Code } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
-import dynamic from 'next/dynamic';
-import LoadingAnimation from '../loading-animation';
 import Image from 'next/image';
 
-// Dynamically import ThreeBackground with no SSR
-const ThreeBackground = dynamic(() => import('./three-background'), {
-  ssr: false,
-  loading: () => <LoadingAnimation type="full" />,
-});
+const ticker = [
+  'Full Stack',
+  'DevOps',
+  'AI',
+  'Philadelphia',
+  'Open Source',
+  'Modern Web',
+];
 
 export default function Hero3D() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  useEffect(() => {
-    setIsLoaded(true);
-  }, []);
-
-  const handleMouseMove = () => {
-    // We can keep this function for future use if needed
-    // but we're not using the mousePosition state anymore
-  };
-
-  const handleMouseLeave = () => {
-    // We can keep this function for future use if needed
-  };
-
-  if (!isLoaded) {
-    return <LoadingAnimation type="full" />;
-  }
+  const loop = [...ticker, ...ticker];
 
   return (
-    <motion.section
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
-      className="relative overflow-hidden py-20 md:py-28 min-h-[90vh] flex items-center"
-      ref={containerRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-    >
-      {/* Three.js Background */}
-      <ThreeBackground />
-
-      {/* Subtle gradient overlay for better text contrast */}
-      <div className="absolute inset-0 bg-gradient-to-b from-background/5 via-background/10 to-background/20 z-[1]" />
-
-      {/* Content */}
-      <div className="container relative z-10">
+    <section className="relative overflow-hidden">
+      <div className="container relative grid items-center gap-12 py-16 md:py-24 lg:grid-cols-12 lg:gap-8 lg:py-28">
         <motion.div
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.2, duration: 0.5 }}
-          className="max-w-3xl mx-auto text-center"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          className="lg:col-span-7"
         >
-          <div className="relative backdrop-blur-sm bg-background/50 rounded-2xl p-8 shadow-lg">
-            <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 0.1, duration: 0.5 }}
-              className="mb-8"
-            >
-              <div className="relative w-48 h-48 mx-auto">
-                <Image
-                  src="/images/antonioarcher.webp"
-                  alt="Antonio Archer"
-                  fill
-                  sizes="192px"
-                  className="rounded-full border-4 border-primary/10 shadow-xl object-cover"
-                  priority
-                />
-              </div>
-            </motion.div>
-            <h2 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl mb-2 text-foreground drop-shadow-md font-sans">
-              Antonio Archer
-            </h2>
-            <p className="text-2xl sm:text-3xl md:text-4xl font-semibold mb-6 text-primary drop-shadow-md font-sans">
-              Full Stack Developer & AI Enthusiast
-            </p>
-            <p className="mt-4 text-foreground/90 text-lg leading-relaxed font-medium px-4 drop-shadow-sm font-sans">
-              Building innovative web solutions with modern technologies
-            </p>
-            <div className="flex flex-wrap gap-4 mt-8 justify-center">
-              <Button asChild size="lg">
-                <Link href="/projects">
-                  <Code className="mr-2" />
-                  View Projects
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <Link href="/contact">
-                  <Zap className="mr-2" />
-                  Get in Touch
-                </Link>
-              </Button>
-            </div>
+          <p className="kicker mb-6 flex items-center gap-3">
+            <span className="signal-dot inline-block h-2 w-2 rounded-full bg-primary" aria-hidden />
+            01 / Philadelphia
+          </p>
+          <h2 className="max-w-3xl text-6xl text-foreground sm:text-7xl md:text-8xl">
+            Antonio
+            <span className="mt-1 block italic text-primary">Archer.</span>
+          </h2>
+          <p className="mt-6 max-w-xl font-display text-2xl text-foreground/90 sm:text-3xl">
+            Full Stack Developer &amp; AI Enthusiast
+          </p>
+          <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted-foreground">
+            Building innovative web solutions with modern technologies
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button asChild size="lg">
+              <Link href="/projects">
+                View Projects
+                <ArrowUpRight className="ml-1" />
+              </Link>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <Link href="/contact">Get in Touch</Link>
+            </Button>
           </div>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 0.5 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
-        ></motion.div>
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.08 }}
+          className="lg:col-span-5"
+        >
+          <figure className="relative mx-auto w-full max-w-md">
+            <div className="absolute -left-3 -top-3 h-16 w-16 border-l-2 border-t-2 border-primary" aria-hidden />
+            <div className="absolute -bottom-3 -right-3 h-16 w-16 border-b-2 border-r-2 border-primary" aria-hidden />
+            <div className="relative aspect-[4/5] overflow-hidden border border-border bg-card">
+              <Image
+                src="/images/antonioarcher.webp"
+                alt="Antonio Archer"
+                fill
+                sizes="(max-width: 1024px) 90vw, 420px"
+                className="object-cover"
+                priority
+              />
+            </div>
+            <figcaption className="mt-4 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+              <span>Portrait</span>
+              <span>Philadelphia, PA</span>
+            </figcaption>
+          </figure>
+        </motion.div>
       </div>
-    </motion.section>
+
+      <div className="border-y border-border bg-card/50" aria-hidden>
+        <div className="marquee py-3">
+          <div className="marquee-track">
+            {loop.map((item, index) => (
+              <span
+                key={`${item}-${index}`}
+                className="mx-4 font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground"
+              >
+                <span className="mr-4 text-primary">✦</span>
+                {item}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="container flex justify-center py-6">
+        <a
+          href="#github"
+          className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          Scroll
+          <ArrowDown className="h-3.5 w-3.5" />
+        </a>
+      </div>
+    </section>
   );
 }

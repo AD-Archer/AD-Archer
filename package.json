@@ -21,6 +21,7 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
+    "type-check": "tsc --noEmit",
     "format": "prettier --write .",
     "lint-staged": "lint-staged",
     "optimize-images": "node optimize-images.js"

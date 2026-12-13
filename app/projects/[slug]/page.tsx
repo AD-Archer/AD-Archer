@@ -182,11 +182,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const defaultTab = availableTabs[0];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background to-muted/30">
+    <div className="min-h-screen">
       <div className="container px-4 md:px-6 py-12 font-sans">
         {/* Hero Section */}
         <div className="relative mb-10">
-          <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-xl -z-10"></div>
+          <div className="absolute inset-0 -z-10 rounded-xl border border-border bg-card/40"></div>
           <div className="py-6 px-4 md:px-8">
             <Link
               href="/#projects"
@@ -198,8 +198,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
             <div className="flex flex-col md:flex-row gap-6 items-start">
               <div className="w-full md:w-1/2">
-                <div className="comic-border rounded-lg overflow-hidden shadow-xl transform hover:scale-[1.02] transition-transform duration-300">
-                  <div className="relative bg-slate-100 dark:bg-slate-800">
+                <div className="surface overflow-hidden">
+                  <div className="relative bg-muted">
                     <div className="absolute inset-0 z-0 bg-gradient-to-br from-slate-200/50 to-slate-300/50 dark:from-slate-700/50 dark:to-slate-800/50"></div>
                     {project.gallery && project.gallery.length > 0 ? (
                       <a
@@ -274,7 +274,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                       </Badge>
                     )}
                   </div>
-                  <h1 className="text-3xl md:text-4xl font-bold mb-3">{project.title}</h1>
+                  <h1 className="mb-3 text-4xl md:text-5xl">{project.title}</h1>
                   <p className="text-muted-foreground">{project.description}</p>
                   <ShareButtons
                     url={projectUrl}
@@ -290,7 +290,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                     return tag ? (
                       <span
                         key={tag.id}
-                        className={`px-3 py-1 rounded-full text-sm font-medium ${tag.color} text-white`}
+                        className="border border-border bg-secondary px-2 py-1 font-mono text-[11px] uppercase tracking-wide text-secondary-foreground"
                       >
                         {tag.name}
                       </span>

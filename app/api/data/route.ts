@@ -60,7 +60,6 @@ export async function GET() {
         name: 'Antonio Archer',
         age,
         birthdate: 'September 2006',
-        phoneNumber: '+1 (267) 225-6778',
         email: 'antonioarcher.dev@gmail.com',
         location: 'Philadelphia',
         website: 'https://antonioarcher.com',

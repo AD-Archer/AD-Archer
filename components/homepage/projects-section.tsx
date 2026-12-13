@@ -130,8 +130,8 @@ export default function ProjectsSection() {
                       />
                     )}
                     {project.featured && (
-                      <div className="absolute top-2 right-2 bg-secondary text-secondary-foreground font-bangers px-3 py-1 rounded-full transform rotate-12">
-                        Featured!
+                      <div className="absolute left-3 top-3 bg-background/90 px-2 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-primary">
+                        Featured
                       </div>
                     )}
                   </div>

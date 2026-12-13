@@ -11,40 +11,22 @@ import { ArrowLeft, Home } from 'lucide-react';
  */
 export default function NotFoundClient() {
   return (
-    <div className="container flex flex-col items-center justify-center min-h-[70vh] px-4 md:px-6 py-16 text-center">
+    <div className="container flex min-h-[70vh] flex-col items-center justify-center px-4 py-16 text-center md:px-6">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         className="max-w-md"
       >
-        <div className="relative mb-8">
-          <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-            className="font-bangers text-9xl text-primary"
-          >
-            404
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.3, type: 'spring', stiffness: 300, damping: 20 }}
-            className="absolute top-0 right-0 -mr-4 -mt-4 bg-secondary text-secondary-foreground font-bangers p-4 rounded-full transform rotate-12 shadow-lg"
-          >
-            <span className="text-xl">OOPS!</span>
-          </motion.div>
-        </div>
-
-        <h1 className="text-3xl font-bold mb-4">Page Not Found</h1>
-        <p className="text-muted-foreground mb-8">
+        <p className="kicker mb-4">Missing page</p>
+        <p className="font-display text-8xl tracking-tight text-primary md:text-9xl">404</p>
+        <h1 className="mb-4 mt-4 text-3xl">Page Not Found</h1>
+        <p className="mb-8 text-muted-foreground">
           The page you&apos;re looking for doesn&apos;t exist or has been moved. Please check the
           URL or navigate back to the homepage.
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4">
+        <div className="flex flex-col justify-center gap-4 sm:flex-row">
           <Button asChild variant="outline" className="flex items-center gap-2">
             <Link href="/">
               <Home className="h-4 w-4" />
@@ -61,4 +43,4 @@ export default function NotFoundClient() {
       </motion.div>
     </div>
   );
-} 
+}

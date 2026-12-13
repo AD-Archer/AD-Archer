@@ -7,25 +7,34 @@ import { Github, ImageOff } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useState } from 'react';
+import { useTheme } from 'next-themes';
 
-const STATS = [
-  {
-    src: 'https://github-readme-stats.vercel.app/api?username=ad-archer&show_icons=true&hide_border=true&theme=transparent&title_color=E86100&text_color=333333&icon_color=ff6b4a&bg_color=ffffff',
-    alt: "Antonio Archer's GitHub Stats ad-archer",
-  },
-  {
-    src: 'https://streak-stats.demolab.com?user=ad-archer&theme=E86100&hide_border=true&mode=weekly&color=E86100',
-    alt: "Antonio Archer's GitHub Weekly Streak ad-archer",
-    // This widget renders as a wide banner (~2.5:1), unlike the other two.
-    // Squeezed into a half/third-width column it shrinks to a sliver with
-    // huge letterboxing, so it always gets the full row width instead.
-    wide: true,
-  },
-  {
-    src: 'https://github-readme-stats.vercel.app/api/top-langs/?username=ad-archer&layout=compact&bg_color=00000000&text_color=000000&title_color=E86100&hide_border=true',
-    alt: "Antonio Archer's Top Programming Languages ad-archer",
-  },
-];
+function statSources(dark: boolean) {
+  const title = dark ? 'F2643A' : 'B3451C';
+  const text = dark ? 'F4EFE4' : '161C1A';
+  const icon = dark ? '3CB89A' : '0F6E62';
+  const bg = dark ? '161C19' : 'FFFdf8';
+  const muted = dark ? 'C4BDB0' : '4A5550';
+
+  return [
+    {
+      src: `https://github-readme-stats.vercel.app/api?username=ad-archer&show_icons=true&hide_border=true&theme=transparent&title_color=${title}&text_color=${text}&icon_color=${icon}&bg_color=${bg}`,
+      alt: "Antonio Archer's GitHub Stats ad-archer",
+    },
+    {
+      src: `https://streak-stats.demolab.com?user=ad-archer&hide_border=true&mode=weekly&background=${bg}&ring=${title}&fire=${title}&currStreakNum=${text}&sideNums=${text}&currStreakLabel=${muted}&sideLabels=${muted}&dates=${muted}`,
+      alt: "Antonio Archer's GitHub Weekly Streak ad-archer",
+      // This widget renders as a wide banner (~2.5:1), unlike the other two.
+      // Squeezed into a half/third-width column it shrinks to a sliver with
+      // huge letterboxing, so it always gets the full row width instead.
+      wide: true,
+    },
+    {
+      src: `https://github-readme-stats.vercel.app/api/top-langs/?username=ad-archer&layout=compact&hide_border=true&bg_color=${bg}&text_color=${text}&title_color=${title}`,
+      alt: "Antonio Archer's Top Programming Languages ad-archer",
+    },
+  ];
+}
 
 // Tailwind needs full class strings to appear literally somewhere for its
 // scanner to pick them up, so the grid layout per visible-card-count is a
@@ -52,7 +61,7 @@ function GithubStatCard({
   onFail: () => void;
 }) {
   return (
-    <Card className="comic-border border-primary/30">
+    <Card className="surface surface-hover border-primary/20">
       <CardContent className="p-6">
         <Link href="https://github.com/ad-archer" target="_blank" rel="noopener noreferrer">
           <div className={`relative w-full ${wide ? 'h-[160px] sm:h-[200px]' : 'h-[200px]'}`}>
@@ -74,22 +83,24 @@ function GithubStatCard({
 
 function GithubProfileCard() {
   return (
-    <Card className="comic-border border-primary/30 flex items-center justify-center cursor-pointer">
+    <Card className="surface surface-hover flex cursor-pointer items-center justify-center border-primary/20">
       <Link
         href="https://github.com/ad-archer"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex flex-col items-center justify-center w-full h-full p-6 text-primary"
+        className="flex h-full w-full flex-col items-center justify-center p-6 text-primary"
       >
-        <Github className="mb-2 h-10 w-10 text-[#E86100]" />
-        <span className="text-lg font-bold text-[#E86100]">View GitHub Profile</span>
+        <Github className="mb-2 h-10 w-10" />
+        <span className="font-display text-lg">View GitHub Profile</span>
       </Link>
     </Card>
   );
 }
 
 function GithubStats() {
-  const [failed, setFailed] = useState<boolean[]>(() => STATS.map(() => false));
+  const { resolvedTheme } = useTheme();
+  const STATS = statSources(resolvedTheme === 'dark');
+  const [failed, setFailed] = useState<boolean[]>(() => statSources(false).map(() => false));
   const failCount = failed.filter(Boolean).length;
   const allFailed = failCount === STATS.length;
 
@@ -103,17 +114,18 @@ function GithubStats() {
   const gridCols = GRID_LAYOUT[allFailed ? 2 : visibleNarrow.length] ?? GRID_LAYOUT[3];
 
   return (
-    <section className="py-16">
+    <section id="github" className="scroll-mt-20 py-16 md:py-24">
       <div className="container px-4 md:px-6">
-        <div className="flex flex-col items-center text-center mb-12">
+        <div className="mb-12 flex flex-col items-start">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <h2 className="text-3xl md:text-5xl font-bold mb-4 text-primary">GitHub Activity</h2>
-            <p className="text-muted-foreground max-w-[800px]">
+            <p className="kicker mb-3">02 / In the open</p>
+            <h2 className="mb-4 text-4xl md:text-6xl">GitHub Activity</h2>
+            <p className="max-w-[640px] text-muted-foreground">
               Check out my open source contributions and coding activity on GitHub.
             </p>
           </motion.div>
@@ -138,7 +150,7 @@ function GithubStats() {
 
         {allFailed ? (
           <div className={`grid gap-12 ${gridCols}`}>
-            <Card className="comic-border border-primary/30">
+            <Card className="surface border-primary/20">
               <CardContent className="flex h-[200px] flex-col items-center justify-center gap-2 p-6 text-muted-foreground">
                 <ImageOff className="h-8 w-8" />
                 <span className="text-sm">GitHub stats are temporarily unavailable</span>

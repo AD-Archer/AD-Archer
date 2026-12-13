@@ -62,7 +62,7 @@ export const jobs: Job[] = [
     duration: 'Jan 2023 - Jun 2025',
     location: 'Philadelphia, PA',
     achievements: [
-      'Developed muliple full stack applications to solve issues faced by organization',
+      'Developed multiple full stack applications to solve issues faced by organization',
       'Engineered solutions using modern web stack (React, Node.js, MongoDB)',
       'Led technical workshops on web development fundamentals and DevOps practices',
       'Integrated AI tools (ChatGPT) to enhance development workflows',

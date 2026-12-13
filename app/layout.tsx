@@ -1,6 +1,6 @@
 import type React from 'react';
 import type { Metadata } from 'next';
-import { Inter, Bangers } from 'next/font/google';
+import { Fraunces, IBM_Plex_Mono, Outfit } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
@@ -9,18 +9,27 @@ import ScrollToTop from '@/components/homepage/scroll-to-top';
 import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from '@/components/ui/toaster';
 import { ChatProvider } from '@/components/context/ChatContext';
+import { MotionProvider } from '@/components/motion-provider';
 import Script from 'next/script';
 import PlausibleAnalytics from '@/components/plausible-analytics';
 
-const inter = Inter({
+const outfit = Outfit({
   subsets: ['latin'],
-  variable: '--font-inter',
+  variable: '--font-sans',
+  display: 'swap',
 });
 
-const bangers = Bangers({
-  weight: '400',
+const fraunces = Fraunces({
   subsets: ['latin'],
-  variable: '--font-bangers',
+  variable: '--font-display',
+  display: 'swap',
+});
+
+const plex = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-mono',
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
@@ -138,19 +147,29 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <link rel="icon" href="/logo.webp" type="image/webp" />
       </head>
-      <body className={`${inter.variable} ${bangers.variable} font-sans bg-white`}>
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
-          <ChatProvider>
-            <PlausibleAnalytics />
-            <div className="flex min-h-screen flex-col">
-              <Header />
-              <main className="flex-1">{children}</main>
-              <Footer />
-              <AiAssistant />
-              <ScrollToTop />
-              <Toaster />
-            </div>
-          </ChatProvider>
+      <body className={`${outfit.variable} ${fraunces.variable} ${plex.variable} font-sans bg-background text-foreground`}>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <MotionProvider>
+            <ChatProvider>
+              <PlausibleAnalytics />
+              <div className="flex min-h-screen flex-col">
+                <a
+                  href="#content"
+                  className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[80] focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
+                >
+                  Skip to content
+                </a>
+                <Header />
+                <main id="content" className="flex-1">
+                  {children}
+                </main>
+                <Footer />
+                <AiAssistant />
+                <ScrollToTop />
+                <Toaster />
+              </div>
+            </ChatProvider>
+          </MotionProvider>
         </ThemeProvider>
       </body>
     </html>

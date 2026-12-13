@@ -1,5 +1,6 @@
 'use client';
 
+import './globals.css';
 import { useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
@@ -20,10 +21,10 @@ export default function GlobalError({
   return (
     <html lang="en">
       <body>
-        <div className="flex flex-col items-center justify-center min-h-screen px-4 text-center bg-gray-50">
-          <h1 className="text-6xl font-bold text-red-600 mb-4">500</h1>
-          <h2 className="text-3xl font-semibold mb-6">Server Error</h2>
-          <p className="text-lg text-gray-600 mb-8 max-w-md">
+        <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4 text-center text-foreground">
+          <h1 className="mb-4 font-display text-6xl text-primary">500</h1>
+          <h2 className="mb-6 text-3xl">Server Error</h2>
+          <p className="mb-8 max-w-md text-lg text-muted-foreground">
             We apologize for the inconvenience. A server error has occurred. Our team has been
             notified and is working to fix the issue.
           </p>

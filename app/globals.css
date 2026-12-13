@@ -4,35 +4,68 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 100% 20%;
+    --background: 40 36% 96%;
+    --foreground: 160 14% 10%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 0 100% 20%;
+    --card: 40 45% 99%;
+    --card-foreground: 160 14% 10%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 100% 20%;
+    --popover: 40 45% 99%;
+    --popover-foreground: 160 14% 10%;
 
-    --primary: 0 90% 65%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 14 72% 38%;
+    --primary-foreground: 40 40% 98%;
 
-    --secondary: 0 50% 95%;
-    --secondary-foreground: 0 100% 20%;
+    --secondary: 40 22% 92%;
+    --secondary-foreground: 160 14% 12%;
 
-    --accent: 0 70% 80%;
-    --accent-foreground: 0 100% 20%;
+    --accent: 168 52% 26%;
+    --accent-foreground: 40 40% 98%;
 
-    --muted: 0 30% 95%;
-    --muted-foreground: 0 30% 40%;
+    --muted: 40 18% 92%;
+    --muted-foreground: 160 8% 32%;
 
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 72% 42%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 30% 85%;
-    --input: 0 30% 85%;
-    --ring: 0 90% 65%;
+    --border: 32 16% 82%;
+    --input: 32 16% 78%;
+    --ring: 14 72% 38%;
 
-    --radius: 0.5rem;
+    --radius: 0.45rem;
+    color-scheme: light;
+  }
+
+  .dark {
+    --background: 160 16% 6%;
+    --foreground: 40 28% 93%;
+
+    --card: 160 12% 9%;
+    --card-foreground: 40 28% 93%;
+
+    --popover: 160 14% 8%;
+    --popover-foreground: 40 28% 93%;
+
+    --primary: 16 88% 60%;
+    --primary-foreground: 160 24% 8%;
+
+    --secondary: 160 10% 14%;
+    --secondary-foreground: 40 22% 92%;
+
+    --accent: 166 46% 42%;
+    --accent-foreground: 160 24% 6%;
+
+    --muted: 160 8% 14%;
+    --muted-foreground: 40 12% 72%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 8% 20%;
+    --input: 40 8% 22%;
+    --ring: 16 88% 60%;
+
+    color-scheme: dark;
   }
 }
 
@@ -40,34 +73,76 @@
   * {
     @apply border-border;
   }
-  body {
-    @apply bg-background text-foreground;
+
+  html {
+    scroll-behavior: smooth;
   }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image:
+      radial-gradient(ellipse 70% 45% at 100% -10%, hsl(var(--primary) / 0.14), transparent 55%),
+      radial-gradient(ellipse 50% 40% at -10% 10%, hsl(var(--accent) / 0.1), transparent 50%);
+    background-attachment: fixed;
+    font-feature-settings: 'ss01' on, 'cv11' on;
+  }
+
   h1,
   h2,
   h3,
-  h4,
-  h5,
-  h6 {
-    @apply font-bold;
+  h4 {
+    font-family: var(--font-display), Georgia, serif;
+    font-weight: 560;
+    letter-spacing: -0.035em;
+  }
+
+  h1 {
+    line-height: 0.92;
+  }
+
+  h2 {
+    line-height: 0.98;
+  }
+
+  h3,
+  h4 {
+    line-height: 1.15;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.28);
+    color: hsl(var(--foreground));
   }
 }
 
-.comic-border {
-  position: relative;
-  border: 2px solid hsl(var(--border));
-  box-shadow:
-    0 4px 6px -1px rgba(0, 0, 0, 0.1),
-    0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  border-radius: var(--radius);
-  transition: all 0.3s ease;
+body::before {
+  content: '';
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.85'/></svg>");
 }
 
+.surface,
+.comic-border {
+  position: relative;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.75rem;
+  background: hsl(var(--card));
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.surface-hover:hover,
 .comic-border:hover {
-  box-shadow:
-    0 10px 15px -3px rgba(0, 0, 0, 0.1),
-    0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  transform: translateY(-2px);
+  transform: translateY(-4px);
+  border-color: hsl(var(--primary) / 0.55);
+  box-shadow: 0 22px 44px -28px hsl(var(--primary) / 0.65);
 }
 
 .comic-panel {
@@ -75,28 +150,93 @@
   overflow: hidden;
 }
 
-.comic-panel::after {
+.comic-panel::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: repeating-linear-gradient(
-    45deg,
-    rgba(0, 0, 0, 0.05),
-    rgba(0, 0, 0, 0.05) 10px,
-    transparent 10px,
-    transparent 20px
-  );
-  pointer-events: none;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: hsl(var(--primary));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
 }
 
-/* 3D transformation utilities */
+.comic-panel:hover::before {
+  transform: scaleY(1);
+}
+
+.kicker {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: hsl(var(--primary));
+}
+
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.signal-dot {
+  box-shadow: 0 0 0 0 hsl(var(--primary) / 0.6);
+  animation: signal-pulse 2.4s ease-out infinite;
+}
+
 .perspective-1000 {
   perspective: 1000px;
 }
 
 .transform-style-3d {
   transform-style: preserve-3d;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes signal-pulse {
+  0% {
+    box-shadow: 0 0 0 0 hsl(var(--primary) / 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px hsl(var(--primary) / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 hsl(var(--primary) / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .marquee-track,
+  .signal-dot {
+    animation: none !important;
+    transform: none !important;
+  }
 }

@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Bot, Send, X, Loader2, Trash2 } from 'lucide-react';
+import { Send, X, Loader2, Trash2 } from 'lucide-react';
 import { useToast } from '@/components/ui/use-toast';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -22,6 +22,12 @@ export default function AiAssistant() {
   const suppressInitial = useRef(false);
 
   // Initialize with a welcome message if no messages exist
+  useEffect(() => {
+    const open = () => setIsOpen(true);
+    window.addEventListener('open-assistant', open);
+    return () => window.removeEventListener('open-assistant', open);
+  }, []);
+
   useEffect(() => {
     if (messages.length === 0 && !suppressInitial.current) {
       addMessage({
@@ -166,24 +172,7 @@ export default function AiAssistant() {
 
   return (
     <>
-      {/* Chat button - responsive positioning */}
-      <motion.div
-        initial={{ scale: 0 }}
-        animate={{ scale: 1 }}
-        transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 1 }}
-        className="fixed bottom-4 left-4 z-50 md:bottom-6 md:left-6"
-      >
-        <Button
-          onClick={() => setIsOpen(true)}
-          size="lg"
-          className="rounded-full h-12 w-12 md:h-14 md:w-14 shadow-lg"
-          aria-label="Open AI Assistant"
-        >
-          <Bot className="h-5 w-5 md:h-6 md:w-6" />
-        </Button>
-      </motion.div>
-
-      {/* Chat window - responsive sizing and positioning */}
+      {/* Chat window - opened from the header */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -193,7 +182,7 @@ export default function AiAssistant() {
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
             className="fixed bottom-4 left-4 right-4 z-50 md:bottom-6 md:left-6 md:right-auto md:w-full md:max-w-md"
           >
-            <Card className="border shadow-xl comic-border">
+            <Card className="surface border shadow-xl">
               <CardHeader className="flex flex-row items-center justify-between p-3 md:p-4 border-b gap-2">
                 <CardTitle className="text-base md:text-lg font-medium flex-1">
                   Antonio&apos;s AI Assistant

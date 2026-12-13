@@ -45,31 +45,19 @@ export default function ProjectsPage() {
     );
   };
 
-  // Helper function to get color class from tag color
-  const getColorClass = (colorClass: string) => {
-    const colorMap: Record<string, string> = {
-      'bg-purple-600': 'bg-purple-600 hover:bg-purple-700',
-      'bg-blue-500': 'bg-blue-500 hover:bg-blue-600',
-      'bg-green-600': 'bg-green-600 hover:bg-green-700',
-      'bg-pink-600': 'bg-pink-600 hover:bg-pink-700',
-      'bg-green-500': 'bg-green-500 hover:bg-green-600',
-      'bg-yellow-600': 'bg-yellow-600 hover:bg-yellow-700',
-      'bg-cyan-500': 'bg-cyan-500 hover:bg-cyan-600',
-    };
-    return colorMap[colorClass] || 'bg-gray-600 hover:bg-gray-700';
-  };
-
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-muted/50 to-background">
-      <div className="container px-4 md:px-6 py-16">
-        <div className="flex flex-col items-center text-center mb-12">
+    <div className="relative min-h-screen">
+      <div className="container px-4 py-16 md:px-6 md:py-24">
+        <div className="mb-12 flex flex-col items-start">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
+            className="w-full"
           >
-            <h1 className="text-4xl md:text-6xl font-bold mb-4">All Projects</h1>
-            <p className="text-muted-foreground max-w-[800px] mb-8">
+            <p className="kicker mb-3">Work</p>
+            <h1 className="mb-4 text-5xl md:text-7xl">All Projects</h1>
+            <p className="mb-8 max-w-[640px] text-muted-foreground">
               Browse through my complete portfolio of projects. Use the search and filters below to
               find specific types of projects.
             </p>
@@ -80,7 +68,7 @@ export default function ProjectsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="w-full max-w-md mb-8"
+            className="mb-8 w-full max-w-md"
           >
             <div className="relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -107,7 +95,7 @@ export default function ProjectsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="flex flex-wrap gap-2 justify-center mb-8"
+            className="mb-8 flex flex-wrap gap-2"
           >
             {tags.map(tag => {
               const isSelected = selectedTags.includes(tag.id);
@@ -115,10 +103,10 @@ export default function ProjectsPage() {
                 <button
                   key={tag.id}
                   onClick={() => toggleTag(tag.id)}
-                  className={`px-3 py-1 rounded-full text-sm font-medium transition-all duration-200 ${
+                  className={`rounded-sm border px-3 py-1 font-mono text-[11px] uppercase tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                     isSelected
-                      ? `${getColorClass(tag.color)} text-white shadow-md`
-                      : 'bg-transparent border border-border hover:bg-muted text-foreground'
+                      ? 'border-primary bg-primary text-primary-foreground'
+                      : 'border-border bg-transparent text-foreground hover:border-primary/50 hover:bg-muted'
                   }`}
                 >
                   {tag.name}
@@ -151,10 +139,10 @@ export default function ProjectsPage() {
                   delay: isLoaded ? index * 0.03 : 0, // Adjusted delay for smoother effect
                 }}
                 layout
-                whileHover={{ scale: 1.05 }}
+                whileHover={{ y: -4 }}
               >
-                <Card className="overflow-hidden h-full flex flex-col">
-                  <div className="relative aspect-video overflow-hidden bg-slate-100 dark:bg-slate-800">
+                <Card className="surface surface-hover flex h-full flex-col overflow-hidden">
+                  <div className="group relative aspect-video overflow-hidden bg-muted">
                     {project.slug ? (
                       <Link
                         href={`/projects/${project.slug}`}
@@ -166,7 +154,7 @@ export default function ProjectsPage() {
                           alt={project.title}
                           fill
                           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="object-contain transition-transform duration-300"
+                          className="object-contain transition-transform duration-500 group-hover:scale-105"
                         />
                       </Link>
                     ) : project.link ? (
@@ -182,7 +170,7 @@ export default function ProjectsPage() {
                           alt={project.title}
                           fill
                           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="object-contain transition-transform duration-300"
+                          className="object-contain transition-transform duration-500 group-hover:scale-105"
                         />
                       </Link>
                     ) : project.github ? (
@@ -198,7 +186,7 @@ export default function ProjectsPage() {
                           alt={project.title}
                           fill
                           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="object-contain transition-transform duration-300"
+                          className="object-contain transition-transform duration-500 group-hover:scale-105"
                         />
                       </Link>
                     ) : (
@@ -211,8 +199,8 @@ export default function ProjectsPage() {
                       />
                     )}
                     {project.featured && (
-                      <div className="absolute top-2 right-2 bg-secondary text-secondary-foreground font-bangers px-3 py-1 rounded-full transform rotate-12">
-                        Featured!
+                      <div className="absolute left-3 top-3 bg-background/90 px-2 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-primary backdrop-blur-sm">
+                        Featured
                       </div>
                     )}
                   </div>
@@ -225,11 +213,7 @@ export default function ProjectsPage() {
                       {project.tags.map(tagId => {
                         const tag = tags.find(t => t.id === tagId);
                         return tag ? (
-                          <Badge
-                            key={tag.id}
-                            variant="secondary"
-                            className={`${tag.color} text-white text-xs`}
-                          >
+                          <Badge key={tag.id} variant="secondary">
                             {tag.name}
                           </Badge>
                         ) : null;

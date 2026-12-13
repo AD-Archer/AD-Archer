@@ -10,15 +10,16 @@ import { CompanyLink } from '@/components/company-link';
 
 export default function AboutPage() {
   return (
-    <div className="container px-4 md:px-6 py-16">
-      <div className="flex flex-col items-center text-center mb-12">
+    <div className="container px-4 py-16 md:px-6 md:py-24">
+      <div className="mb-12 flex flex-col items-start">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <h1 className="text-4xl md:text-6xl font-bold mb-4">About Me</h1>
-          <p className="text-muted-foreground max-w-[800px]">
+          <p className="kicker mb-3">About</p>
+          <h1 className="mb-4 text-5xl md:text-7xl">About Me</h1>
+          <p className="max-w-[640px] text-muted-foreground">
             Get to know more about my background, experience, and what drives me as a developer.
           </p>
         </motion.div>
@@ -31,28 +32,23 @@ export default function AboutPage() {
           transition={{ duration: 0.5 }}
           className="relative"
         >
-          <div className="comic-border rounded-lg overflow-hidden bg-primary/10 aspect-square max-w-[350px] mx-auto">
-            <div className="relative w-full h-full p-4">
+          <div className="relative mx-auto max-w-[360px]">
+            <div className="absolute -left-3 -top-3 h-12 w-12 border-l-2 border-t-2 border-primary" aria-hidden />
+            <div className="absolute -bottom-3 -right-3 h-12 w-12 border-b-2 border-r-2 border-primary" aria-hidden />
+            <div className="relative aspect-[4/5] overflow-hidden border border-border bg-card">
               <Image
                 src="/images/antonioarcher.webp"
                 alt="Antonio Archer"
                 fill
-                sizes="(max-width: 400px) 100vw, 350px"
-                className="object-cover rounded-md"
+                sizes="(max-width: 400px) 100vw, 360px"
+                className="object-cover"
                 priority
               />
             </div>
           </div>
-
-          {/* Comic book style decorative elements */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7 }}
-            className="absolute -top-6 -right-6 bg-secondary text-secondary-foreground font-bangers p-4 rounded-full transform rotate-12 shadow-lg"
-          >
-            <span className="text-xl">Hello!</span>
-          </motion.div>
+          <span className="absolute right-6 top-8 bg-primary px-2 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-primary-foreground">
+            Hello
+          </span>
         </motion.div>
 
         <motion.div
@@ -62,14 +58,14 @@ export default function AboutPage() {
           className="space-y-6"
         >
           <div>
-            <h2 className="text-3xl font-bold mb-4">Antonio Archer</h2>
+            <h2 className="mb-4 text-4xl">Antonio Archer</h2>
             <p className="text-muted-foreground mb-4">
               Crafting innovative web solutions with React.js, JavaScript, and Python. Dedicated to
               making technology both fun and practical while improving human lives.
             </p>
             <p className="text-muted-foreground">
               When I&#39;m not coding, you can find me exploring new technologies, contributing to
-              open-source projects, or sharing my knowledge through linkedin posts and community
+              open-source projects, or sharing my knowledge through LinkedIn posts and community
               events. I believe in continuous learning and pushing the boundaries of what&#39;s
               possible using technologies.
             </p>
@@ -98,10 +94,11 @@ export default function AboutPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <h2 className="text-3xl font-bold mb-6 text-center">My Journey</h2>
+          <p className="kicker mb-3">Journey</p>
+          <h2 className="mb-6 text-4xl md:text-5xl">My Journey</h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-            <div className="comic-border rounded-lg bg-card p-6">
+            <div className="surface bg-card p-6">
               <h3 className="text-2xl font-bold mb-4 flex items-center">
                 <GraduationCap className="mr-2 h-6 w-6 text-primary" />
                 Education
@@ -120,7 +117,7 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="comic-border rounded-lg bg-card p-6">
+            <div className="surface bg-card p-6">
               <h3 className="text-2xl font-bold mb-4 flex items-center">
                 <Award className="mr-2 h-6 w-6 text-primary" />
                 Certifications
@@ -150,7 +147,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="comic-border rounded-lg bg-card p-6">
+          <div className="surface bg-card p-6">
             <h3 className="text-2xl font-bold mb-4 flex items-center">
               <Briefcase className="mr-2 h-6 w-6 text-primary" />
               Work Experience
@@ -191,15 +188,8 @@ export default function AboutPage() {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="relative text-center"
         >
-          <motion.span
-            initial={{ opacity: 0, scale: 0.7, rotate: -8 }}
-            animate={{ opacity: 1, scale: 1, rotate: -8 }}
-            transition={{ delay: 0.5 }}
-            className="inline-block mb-2 rounded-full bg-secondary px-4 py-1 font-bangers text-lg text-secondary-foreground shadow-md"
-          >
-            Let&#39;s team up!
-          </motion.span>
-          <h2 className="text-3xl font-bold mb-4">Let&#39;s Work Together</h2>
+          <p className="kicker mb-3">Let&#39;s team up</p>
+          <h2 className="mb-4 text-4xl md:text-5xl">Let&#39;s Work Together</h2>
           <p className="text-muted-foreground max-w-[800px] mx-auto mb-6">
             I&#39;m always open to discussing new projects, creative ideas, or opportunities to be
             part of your vision.
