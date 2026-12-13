@@ -8,6 +8,7 @@ import AnimatedContactForm from './components/animated-contact-form';
 import { useState } from 'react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import Image from 'next/image';
+import SitePhoto from '@/components/site-photo';
 
 export default function ContactPage() {
   const [showFallback, setShowFallback] = useState(false);
@@ -59,6 +60,11 @@ export default function ContactPage() {
           </p>
         </motion.div>
       </div>
+
+      <SitePhoto
+        src="/images/site/night-desk.jpg"
+        alt="A notebook, pencil, and cup on a wooden table by a window at night"
+      />
 
       {showFallback && (
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-8">

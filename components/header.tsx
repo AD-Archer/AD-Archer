@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Bot, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const navItems = [
@@ -86,16 +86,6 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            size="icon"
-            className="rounded-full border-border/80"
-            aria-label="Open AI assistant"
-            onClick={() => window.dispatchEvent(new Event('open-assistant'))}
-          >
-            <Bot className="h-4 w-4" />
-          </Button>
           <Button
             variant="ghost"
             size="icon"

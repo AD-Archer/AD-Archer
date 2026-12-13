@@ -11,6 +11,7 @@ import { Search, X } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import ProjectDemoDialog from '@/app/projects/components/project-demo-dialog';
+import SitePhoto from '@/components/site-photo';
 
 export default function ProjectsPage() {
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
@@ -61,6 +62,11 @@ export default function ProjectsPage() {
               find specific types of projects.
             </p>
           </motion.div>
+
+          <SitePhoto
+            src="/images/site/philly-street.jpg"
+            alt="Brick row houses on a Philadelphia street at dusk"
+          />
 
           {/* Search Bar */}
           <motion.div

@@ -12,6 +12,7 @@ import { ExternalLink, Search, X } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
+import SitePhoto from '@/components/site-photo';
 
 export default function PublicationsPage() {
   const publicationEntries = getPublicationsWithProjectVideos();
@@ -74,7 +75,12 @@ export default function PublicationsPage() {
           </p>
         </motion.div>
 
-        <Tabs value={selectedCategory} onValueChange={setSelectedCategory} className="mb-6">
+        <SitePhoto
+          src="/images/publications/graduation.webp"
+          alt="Antonio Archer speaking at a graduation in a valedictorian stole"
+        />
+
+        <Tabs value={selectedCategory} onValueChange={setSelectedCategory} className="mb-6 mt-12">
           <div className="flex justify-start overflow-x-auto">
             <TabsList className="h-auto w-max">
               {categories.map(cat => (

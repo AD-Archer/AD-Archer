@@ -3,7 +3,7 @@ import Hero3D from '@/components/homepage/hero-3d';
 import ProgramsSection from '@/components/homepage/programs-section';
 import ProjectShowcase from '@/components/project-showcase';
 import SkillsSection from '@/components/homepage/skills-section';
-import GitHubStats from '@/components/github-stats';
+import SitePhoto from '@/components/site-photo';
 
 export const metadata: Metadata = {
   title: 'Antonio Archer | Full Stack Developer & AI Enthusiast',
@@ -33,9 +33,10 @@ export default function Home() {
         and technical writing
       </h1>
       <Hero3D />
+      <SitePhoto src="/images/site/philly-street.jpg" alt="Brick row houses on a Philadelphia street at dusk" />
       <ProgramsSection />
       <ProjectShowcase />
-      <GitHubStats />
+      <SitePhoto src="/images/site/night-desk.jpg" alt="A notebook and cup on a wooden table by a night window" />
       <SkillsSection />
     </div>
   );

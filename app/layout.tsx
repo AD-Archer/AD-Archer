@@ -4,11 +4,9 @@ import { Bricolage_Grotesque, IBM_Plex_Mono, Outfit } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
-import AiAssistant from '@/components/homepage/ai-assistant';
 import ScrollToTop from '@/components/homepage/scroll-to-top';
 import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from '@/components/ui/toaster';
-import { ChatProvider } from '@/components/context/ChatContext';
 import { MotionProvider } from '@/components/motion-provider';
 import Script from 'next/script';
 import PlausibleAnalytics from '@/components/plausible-analytics';
@@ -150,7 +148,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${outfit.variable} ${display.variable} ${plex.variable} font-sans bg-background text-foreground`}>
         <ThemeProvider attribute="class" forcedTheme="dark" enableSystem={false} disableTransitionOnChange>
           <MotionProvider>
-            <ChatProvider>
               <PlausibleAnalytics />
               <div className="flex min-h-screen flex-col">
                 <a
@@ -164,11 +161,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   {children}
                 </main>
                 <Footer />
-                <AiAssistant />
                 <ScrollToTop />
                 <Toaster />
               </div>
-            </ChatProvider>
           </MotionProvider>
         </ThemeProvider>
       </body>

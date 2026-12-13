@@ -7,6 +7,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { jobs, education, certifications } from '@/lib/data';
 import { CompanyLink } from '@/components/company-link';
+import SitePhoto from '@/components/site-photo';
 
 export default function AboutPage() {
   return (
@@ -24,7 +25,12 @@ export default function AboutPage() {
         </motion.div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-16">
+      <SitePhoto
+        src="/images/site/auditorium.jpg"
+        alt="An empty auditorium with a wooden stage and rows of seats"
+      />
+
+      <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-16">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
