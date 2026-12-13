@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import Link from 'next/link';
-import { ExternalLink, Monitor, X } from 'lucide-react';
+import { ExternalLink, X } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 

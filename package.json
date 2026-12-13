@@ -19,7 +19,7 @@
     "build": "node optimize-images.js && next build",
     "prebuild": "node optimize-images.js",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "ESLINT_USE_FLAT_CONFIG=false eslint . --ext .js,.jsx,.ts,.tsx",
     "typecheck": "tsc --noEmit",
     "type-check": "tsc --noEmit",
     "format": "prettier --write .",
