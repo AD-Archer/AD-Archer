@@ -3,6 +3,7 @@ import { Publication } from './types';
 export const publications: Publication[] = [
   {
     id: '1',
+    slug: 'launchpad-job-market',
     title:
       "Launchpad's first grads face a tough job market — and the program's adapting to help them",
     description:
@@ -16,6 +17,7 @@ export const publications: Publication[] = [
   },
   {
     id: '2',
+    slug: 'launchpad-first-graduates',
     title: 'When Passion Meets Opportunity: Launchpad’s First Graduates Take Flight',
     description:
       'Launchpad Philly celebrates its first cohort graduation and highlights how hands-on training, mentorship, and employer partnerships are creating new pathways into tech careers.',
@@ -29,6 +31,7 @@ export const publications: Publication[] = [
   },
   {
     id: '3',
+    slug: 'urbed-march-school-board',
     title: 'UrbEd Blog | March School Board RECAP!',
     description:
       'March 2023 recap of the Philadelphia School Board meeting from UrbEd Advocates covering student achievement, equity, language access, budget priorities, and civic participation.',
@@ -41,6 +44,7 @@ export const publications: Publication[] = [
   },
   {
     id: '4',
+    slug: 'geocache-philly',
     title: 'The Philly Way (GeocachePhilly)',
     description:
       'GeocachePhilly (The Philly Way) is a Devpost project featuring an interactive neighborhood treasure-hunt experience to discover hidden gems, culture, and community in Philadelphia.',
@@ -53,6 +57,7 @@ export const publications: Publication[] = [
   },
   {
     id: '5',
+    slug: 'valedictorian-speech',
     title: 'BCHS Graduation Class of 2024 - Valedictorian Speech',
     description:
       'Valedictorian graduation speech from Belmont Charter High School Class of 2024, focusing on leadership, resilience, community, and future-ready education goals.',

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { getPublicationsWithProjectVideos } from '@/lib/data';
+import { getPublicationsWithProjectVideos, publicationHref } from '@/lib/data';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Search, X } from 'lucide-react';
@@ -90,12 +90,15 @@ export default function PublicationsPage() {
       </div>
 
       <div>
-        {filteredPublications.map(pub => (
+        {filteredPublications.map(pub => {
+          const href = publicationHref(pub);
+          const external = href.startsWith('http');
+          return (
           <article key={pub.id} className="grid gap-6 border-t border-border py-8 md:grid-cols-[280px_1fr] md:items-start">
             <Link
-              href={pub.link}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={href}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener noreferrer' : undefined}
               className="relative block aspect-video overflow-hidden bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {pub.image ? (
@@ -115,9 +118,9 @@ export default function PublicationsPage() {
               </p>
               <h2 className="mt-2 text-2xl tracking-tight md:text-3xl">
                 <Link
-                  href={pub.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={href}
+                  target={external ? '_blank' : undefined}
+                  rel={external ? 'noopener noreferrer' : undefined}
                   className="hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {pub.title}
@@ -129,7 +132,8 @@ export default function PublicationsPage() {
               </p>
             </div>
           </article>
-        ))}
+          );
+        })}
       </div>
 
       {filteredPublications.length === 0 ? (

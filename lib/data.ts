@@ -23,7 +23,7 @@ export const highlights: Highlight[] = [
     // Other Phantom still: /images/programs/phantom-wordmark.jpg
     image: '/images/programs/phantom-hero.jpg',
     imageAlt: 'Hack Club Phantom poster with the Liberty Bell',
-    href: 'https://www.youtube.com/watch?v=ZgY0B-ltPhQ',
+    href: '/projects/phantom',
     imageFit: 'contain',
   },
   {
@@ -31,7 +31,7 @@ export const highlights: Highlight[] = [
     detail: 'Belmont Charter High School, 2024',
     image: '/images/publications/graduation.webp',
     imageAlt: 'Antonio Archer giving the valedictorian speech at Belmont Charter High School',
-    href: 'https://www.youtube.com/watch?v=Y8GJvQwy790',
+    href: '/publications/valedictorian-speech',
   },
   {
     title: 'Headgame',

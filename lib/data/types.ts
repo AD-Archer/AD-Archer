@@ -147,6 +147,7 @@ export type Publication = {
   category: string;
   additionalCategories?: string[];
   id: string;
+  slug?: string;
   title: string;
   description: string;
   date?: string;
