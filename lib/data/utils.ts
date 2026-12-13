@@ -55,6 +55,12 @@ export const getNonFeaturedProjects = (projectList: Project[] = enabledProjects)
   return projectList.filter(project => project.disabled !== true && !project.featured);
 };
 
+export const getPublicationBySlug = (slug: string) =>
+  publications.find(publication => publication.slug === slug);
+
+export const publicationHref = (publication: Publication) =>
+  publication.slug ? `/publications/${publication.slug}` : publication.link;
+
 export const getPublicationsWithProjectVideos = (): Publication[] => {
   const projectVideos: Publication[] = enabledProjects
     .filter(
@@ -66,7 +72,7 @@ export const getPublicationsWithProjectVideos = (): Publication[] => {
       title: project.video.title || `${project.title} Demo`,
       description: project.description,
       publisher: project.title,
-      link: project.video.url,
+      link: hasProjectSlug(project) ? `/projects/${project.slug}` : project.video.url,
       image: project.image,
       category: 'Video',
       additionalCategories: ['Self'],

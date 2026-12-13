@@ -29,5 +29,6 @@ export const tags: Tag[] = [
   { id: 'golang', name: 'GoLang', color: 'bg-blue-500' },
   { id: 'rust', name: 'Rust', color: 'bg-orange-600' },
   { id: 'devops', name: 'DevOps', color: 'bg-cyan-500' },
+  { id: 'events', name: 'Events', color: 'bg-primary' },
   { id: 'bash', name: 'Bash', color: 'bg-gray-700' },
 ];

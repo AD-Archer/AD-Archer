@@ -8,8 +8,9 @@ export default function QRPage() {
   const url = searchParams.get('url') || 'www.antonioarcher.com';
 
   return (
-    <div className="flex min-h-screen items-center justify-center flex-col">
-      <div className="bg-white p-8 rounded-lg shadow-lg">
+    <div className="flex min-h-[70vh] flex-col items-center justify-center px-4 py-16">
+      <p className="kicker mb-6">Share</p>
+      <div className="bg-white p-8 shadow-lg">
         <QRCodeCanvas 
           value={url}
           size={400}

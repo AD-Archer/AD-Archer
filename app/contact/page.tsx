@@ -1,8 +1,7 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Github, Linkedin, Mail, MapPin, Phone, AlertCircle, IdCard } from 'lucide-react';
+import { Github, Linkedin, Mail, MapPin, AlertCircle, IdCard } from 'lucide-react';
 import Link from 'next/link';
 import AnimatedContactForm from './components/animated-contact-form';
 import { useState } from 'react';
@@ -13,23 +12,44 @@ export default function ContactPage() {
   const [showFallback, setShowFallback] = useState(false);
 
   return (
-    <div className="container px-4 md:px-6 py-16">
-      <div className="flex flex-col items-center text-center mb-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="relative"
-        >
-          <h1 className="text-4xl md:text-6xl font-bold mb-4 text-primary">Get In Touch</h1>
-          <p className="text-muted-foreground max-w-[800px] text-lg">
+    <div className="container px-4 py-16 md:px-6 md:py-24">
+      <div className="mb-10 grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_240px]">
+        <div>
+          <h1 className="mb-4 text-5xl text-foreground md:text-7xl">Get In Touch</h1>
+          <p className="max-w-[640px] text-lg text-muted-foreground">
             Have a project in mind, want to collaborate, or hire? Feel free to reach out!
           </p>
-        </motion.div>
+        </div>
+
+        <div className="flex flex-col items-start">
+          <div className="relative h-72 w-56 overflow-hidden md:h-80 md:w-64">
+            <Image
+              src="/images/antonioarcher.webp"
+              alt="Antonio Archer"
+              fill
+              sizes="256px"
+              className="object-cover object-[center_18%]"
+              priority
+            />
+          </div>
+          <a
+            href="https://s.blinq.me/z9wgm5sYJfBo43d4NS0y?n=Antonio&bs=iw&ida_v=control"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            aria-label="Add Antonio Archer to your contacts"
+          >
+            <IdCard className="h-4 w-4" />
+            <span>Add Me To Your Contacts</span>
+          </a>
+          <p className="mt-2 max-w-sm text-xs text-muted-foreground md:text-sm">
+            Save my digital card so you always have my latest details.
+          </p>
+        </div>
       </div>
 
       {showFallback && (
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
+        <div className="mb-8">
           <Alert variant="destructive" className="border-2">
             <AlertCircle className="h-5 w-5" />
             <AlertTitle>Email Service Issue</AlertTitle>
@@ -41,53 +61,14 @@ export default function ContactPage() {
               or use one of the contact methods below.
             </AlertDescription>
           </Alert>
-        </motion.div>
-      )}
-
-      {/* Profile Image - Centered */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.5, delay: 0.2 }}
-        className="flex flex-col justify-center items-center w-full mb-8 md:mb-10"
-      >
-        <div className="relative w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden border-4 border-primary/20 shadow-lg">
-          <Image
-            src="/images/antonioarcher.webp"
-            alt="Antonio Archer"
-            fill
-            sizes="(max-width: 768px) 192px, 256px"
-            className="object-cover"
-            priority
-          />
         </div>
-        {/* Add Me To Contacts Button */}
-        <motion.a
-          whileHover={{ scale: 1.03, rotate: -1 }}
-          whileTap={{ scale: 0.97 }}
-          href="https://s.blinq.me/z9wgm5sYJfBo43d4NS0y?n=Antonio&bs=iw&ida_v=control"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group comic-border mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3 text-sm md:text-base font-bold text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-          aria-label="Add Antonio Archer to your contacts"
-        >
-          <IdCard className="h-4 w-4" />
-          <span>Add Me To Your Contacts</span>
-          <span className="ml-1 opacity-0 group-hover:opacity-100 transition-opacity">→</span>
-        </motion.a>
-        <p className="mt-2 text-xs md:text-sm text-muted-foreground max-w-sm text-center">Save my digital card so you always have my latest details.</p>
-      </motion.div>
+      )}
 
       {/* Two-column layout for form and contact info */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
         {/* Contact Form */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="relative"
-        >
-          <Card className="comic-border h-full">
+        <div className="relative">
+          <Card className="surface h-full">
             <CardHeader>
               <CardTitle className="text-2xl">Send a Message</CardTitle>
               <CardDescription>
@@ -98,16 +79,11 @@ export default function ContactPage() {
               <AnimatedContactForm onError={() => setShowFallback(true)} />
             </CardContent>
           </Card>
-        </motion.div>
+        </div>
 
         {/* Contact Information */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="relative"
-        >
-          <Card className="comic-border h-full">
+        <div className="relative">
+          <Card className="surface h-full">
             <CardHeader>
               <CardTitle className="text-2xl">Connect With Me</CardTitle>
               <CardDescription>Reach out directly or follow me on social media</CardDescription>
@@ -122,15 +98,6 @@ export default function ContactPage() {
                   >
                     <Mail className="h-5 w-5 shrink-0 text-primary" />
                     <span>antonioarcher.dev@gmail.com</span>
-                  </a>
-
-                  {/* Phone */}
-                  <a
-                    href="tel:+12672256778"
-                    className="group flex items-center gap-4 py-3 text-foreground hover:text-primary transition-colors"
-                  >
-                    <Phone className="h-5 w-5 shrink-0 text-primary" />
-                    <span>+1 (267) 225-6778</span>
                   </a>
 
                   {/* Location */}
@@ -160,7 +127,7 @@ export default function ContactPage() {
                       href="https://github.com/ad-archer"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="comic-border flex items-center gap-2 rounded-lg px-4 py-3 hover:bg-muted transition-colors"
+                      className="surface flex items-center gap-2 px-4 py-3 transition-colors hover:border-primary hover:bg-muted"
                     >
                       <Github className="h-6 w-6 text-primary" />
                       <span className="text-sm font-medium">GitHub</span>
@@ -170,7 +137,7 @@ export default function ContactPage() {
                       href="https://linkedin.com/in/antonio-archer"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="comic-border flex items-center gap-2 rounded-lg px-4 py-3 hover:bg-muted transition-colors"
+                      className="surface flex items-center gap-2 px-4 py-3 transition-colors hover:border-primary hover:bg-muted"
                     >
                       <Linkedin className="h-6 w-6 text-primary" />
                       <span className="text-sm font-medium">LinkedIn</span>
@@ -180,7 +147,7 @@ export default function ContactPage() {
               </div>
             </CardContent>
           </Card>
-        </motion.div>
+        </div>
       </div>
     </div>
   );

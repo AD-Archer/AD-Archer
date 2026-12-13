@@ -1,99 +1,75 @@
 import Link from 'next/link';
 import { Github, Linkedin, Mail, Twitter } from 'lucide-react';
 
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/publications', label: 'Publications' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
+];
+
+const socials = [
+  { href: 'https://github.com/ad-archer', label: 'GitHub', icon: Github },
+  { href: 'https://linkedin.com/in/antonio-archer', label: 'LinkedIn', icon: Linkedin },
+  { href: 'https://twitter.com/ad_archer_', label: 'Twitter', icon: Twitter },
+  { href: 'mailto:antonioarcher.dev@gmail.com', label: 'Email', icon: Mail },
+];
+
 export default function Footer() {
   return (
-    <footer className="w-full border-t bg-background">
-      <div className="container py-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div>
-            <Link href="/" className="flex items-center gap-2 mb-4">
-              <span className="font-bangers text-3xl text-primary">Antonio Archer</span>
+    <footer className="mt-8 w-full border-t border-border bg-background">
+      <div className="container py-12 md:py-16">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
+          <div className="md:col-span-7">
+            <Link href="/" className="inline-flex items-center gap-2.5">
+              <span className="h-2 w-2 rounded-full bg-primary" aria-hidden />
+              <span className="font-display text-2xl tracking-tight">Antonio Archer</span>
             </Link>
-            <p className="text-muted-foreground mb-6 max-w-md">
+            <p className="mt-4 max-w-md text-muted-foreground">
               Software developer specializing in modern web technologies and creative solutions.
+              Teen Engineering Fellow at Hack Club.
             </p>
-            <div className="flex items-center gap-4">
-              <Link
-                href="https://github.com/ad-archer"
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-primary transition-colors"
-              >
-                <Github className="h-5 w-5" />
-                <span className="sr-only">GitHub</span>
-              </Link>
-              <Link
-                href="https://linkedin.com/in/antonio-archer"
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-primary transition-colors"
-              >
-                <Linkedin className="h-5 w-5" />
-                <span className="sr-only">LinkedIn</span>
-              </Link>
-              <Link
-                href="https://twitter.com/ad_archer_"
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-primary transition-colors"
-              >
-                <Twitter className="h-5 w-5" />
-                <span className="sr-only">Twitter</span>
-              </Link>
-              <Link
-                href="mailto:antonioarcher.dev@gmail.com"
-                className="hover:text-primary transition-colors"
-              >
-                <Mail className="h-5 w-5" />
-                <span className="sr-only">Email</span>
-              </Link>
+            <div className="mt-6 flex items-center gap-2">
+              {socials.map(item => {
+                const Icon = item.icon;
+                const external = item.href.startsWith('http');
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    target={external ? '_blank' : undefined}
+                    rel={external ? 'noreferrer' : undefined}
+                    aria-label={item.label}
+                    className="grid h-10 w-10 place-items-center border border-border text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <Icon className="h-4 w-4" />
+                  </Link>
+                );
+              })}
             </div>
           </div>
 
-          <div>
-            <h3 className="font-bold text-lg mb-4">Quick Links</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link
-                  href="/"
-                  className="text-muted-foreground hover:text-primary transition-colors"
-                >
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/projects"
-                  className="text-muted-foreground hover:text-primary transition-colors"
-                >
-                  Projects
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/about"
-                  className="text-muted-foreground hover:text-primary transition-colors"
-                >
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contact"
-                  className="text-muted-foreground hover:text-primary transition-colors"
-                >
-                  Contact
-                </Link>
-              </li>
+          <div className="md:col-span-5 md:justify-self-end">
+            <h2 className="text-sm font-medium text-primary">Index</h2>
+            <ul className="mt-4 grid grid-cols-2 gap-x-8 gap-y-2">
+              {links.map(item => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
 
-        <div className="border-t mt-8 pt-6 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-sm text-muted-foreground mb-4 md:mb-0">
-            &copy; {new Date().getFullYear()} Antonio Archer. All rights reserved.
-          </p>
+        <div className="mt-12 flex flex-col gap-2 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <p>&copy; {new Date().getFullYear()} Antonio Archer. All rights reserved.</p>
+          <p>Philadelphia · Hack Club</p>
         </div>
       </div>
     </footer>

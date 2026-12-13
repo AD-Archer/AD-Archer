@@ -18,10 +18,11 @@ export default function Error({
   }, [error]);
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-[70vh] px-4 text-center">
-      <h1 className="text-6xl font-bold text-red-600 mb-4">Error</h1>
-      <h2 className="text-3xl font-semibold mb-6">Something went wrong</h2>
-      <p className="text-lg text-gray-600 mb-8 max-w-md">
+    <div className="flex min-h-[70vh] flex-col items-center justify-center px-4 text-center">
+      <p className="kicker mb-4">Error</p>
+      <h1 className="mb-4 font-display text-6xl text-primary">Error</h1>
+      <h2 className="mb-6 text-3xl">Something went wrong</h2>
+      <p className="mb-8 max-w-md text-lg text-muted-foreground">
         We apologize for the inconvenience. An unexpected error has occurred. Please try again or
         contact us if the problem persists.
       </p>

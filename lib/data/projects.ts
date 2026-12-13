@@ -4,6 +4,71 @@ import { technologyColors } from './constants';
 // Add `disabled: true` to any project below to hide it from the public portfolio.
 export const projects: Project[] = [
   {
+    id: '31',
+    title: 'Phantom',
+    description:
+      'Hack Club hackathon I lead. Teens build for 50 hours, then fly to a 3-day coding escape room in Philadelphia.',
+    image: '/images/programs/phantom-hero.jpg',
+    tags: ['events'],
+    slug: 'phantom',
+    link: 'https://phantom.hackclub.com',
+    featured: false,
+    features: [
+      'Lead organizer',
+      '7,000 users across 55+ countries',
+      '500 daily active users',
+      '60 teens in Philadelphia, February 12–14, 2027',
+    ],
+    video: {
+      url: 'https://www.youtube.com/watch?v=ZgY0B-ltPhQ',
+      title: 'Phantom',
+      provider: 'youtube',
+    },
+    showVideoInPublications: false,
+  },
+  {
+    id: '32',
+    title: 'Capitol',
+    description:
+      'Hack Club hackathon I organized in Washington, D.C. I secured the funding, partners, and venues.',
+    image: '/images/programs/capitol-poster.jpg',
+    tags: ['events'],
+    slug: 'capitol',
+    link: 'https://www.youtube.com/watch?v=l9gf5qXfLrE',
+    featured: false,
+    features: [
+      'Organizer',
+      '36-hour hackathon in Washington, D.C.',
+      'October 16–18',
+      'Funding, partners, and venues',
+    ],
+    video: {
+      url: 'https://www.youtube.com/watch?v=l9gf5qXfLrE',
+      title: 'Capitol',
+      provider: 'youtube',
+    },
+    showVideoInPublications: false,
+  },
+  {
+    id: '33',
+    title: 'Stardance',
+    description:
+      'Online Hack Club challenge I organized. Teens built projects with NASA, AMD, and GitHub.',
+    image: '/images/programs/stardance.webp',
+    tags: ['events'],
+    slug: 'stardance',
+    link: 'https://stardance.hackclub.com',
+    featured: true,
+    featuredPriority: 2,
+    features: [
+      'Organized the online Stardance Challenge',
+      'NASA, AMD, and GitHub backed the event',
+      'Managed a 40-person team reviewing teen projects',
+      'Helped fulfill prizes for teens worldwide',
+      '83,000 teens logged 131,600 project hours',
+    ],
+  },
+  {
     id: '30',
     title: 'Headgame',
     description:
@@ -19,8 +84,7 @@ export const projects: Project[] = [
     slug: 'headgame',
     link: 'https://headgame.adarcher.app/',
     github: 'https://github.com/AD-Archer/headgame',
-    featured: true,
-    featuredPriority: 1,
+    featured: false,
     features: [
       'Multiplayer party game played via mobile or laptop',
       'Custom categories and inside joke support',
@@ -387,8 +451,8 @@ export const projects: Project[] = [
     slug: 'archer-health',
     link: 'https://health.adarcher.app/',
     github: 'https://github.com/AD-Archer/archer-health',
+    disabled: true,
     featured: false,
-    featuredPriority: 2,
     gallery: [
       {
         src: '/images/projects/archer-health/dashboard.webp',
@@ -497,8 +561,7 @@ export const projects: Project[] = [
     slug: 'philly-social',
     link: 'https://phillysocial.adarcher.app/',
     github: 'https://github.com/AD-Archer/PhillySocial',
-    featured: true,
-    featuredPriority: 3,
+    featured: false,
     gallery: [
       {
         src: '/images/projects/philly-social/home.webp',

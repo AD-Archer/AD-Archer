@@ -2,22 +2,18 @@ import { Job, Education } from './types';
 
 export const jobs: Job[] = [
   {
-    title: 'Gap Year Fellow',
+    title: 'Teen Engineering Fellow',
     company: 'Hack Club',
     companyUrl: 'https://hackclub.com/',
-    duration: 'Jul 2026 - Present',
+    duration: 'Jun 2026 – Aug 2027',
     location: 'Burlington, VT',
     achievements: [
-      'Design and launch hands-on programs that help young people learn technology by building real projects',
-      'Plan and run events for young makers across Hack Club’s global community',
-      'Support students as they turn their ideas into completed technical projects',
+      'Support teens worldwide in producing 200,000+ hours of technical work through Hack Club programs',
+      'Build partnerships with organizations to host hackathons and events around the world',
+      'Secure funding, partners, and venues for hackathons including Capitol, Phantom, and Stardance',
+      'Manage hundreds of thousands of dollars in program budgets across Hack Club, covering payroll, venues, and catering, via HCB',
     ],
-    techStack: [
-      'Program Design',
-      'Event Production',
-      'Community Building',
-      'Project-Based Learning',
-    ],
+    techStack: ['Svelte', 'TypeScript', 'PostgreSQL', 'Tailwind CSS', 'HCB'],
   },
   {
     title: 'AI and Software Developer',
@@ -62,7 +58,7 @@ export const jobs: Job[] = [
     duration: 'Jan 2023 - Jun 2025',
     location: 'Philadelphia, PA',
     achievements: [
-      'Developed muliple full stack applications to solve issues faced by organization',
+      'Developed multiple full stack applications to solve issues faced by organization',
       'Engineered solutions using modern web stack (React, Node.js, MongoDB)',
       'Led technical workshops on web development fundamentals and DevOps practices',
       'Integrated AI tools (ChatGPT) to enhance development workflows',

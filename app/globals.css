@@ -3,36 +3,38 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 0 100% 20%;
+  :root,
+  .dark {
+    --background: 240 14% 5%;
+    --foreground: 40 33% 96%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 0 100% 20%;
+    --card: 240 12% 9%;
+    --card-foreground: 40 33% 96%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 100% 20%;
+    --popover: 240 14% 7%;
+    --popover-foreground: 40 33% 96%;
 
-    --primary: 0 90% 65%;
+    --primary: 351 82% 57%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 50% 95%;
-    --secondary-foreground: 0 100% 20%;
+    --secondary: 240 10% 14%;
+    --secondary-foreground: 40 20% 94%;
 
-    --accent: 0 70% 80%;
-    --accent-foreground: 0 100% 20%;
+    --accent: 186 52% 71%;
+    --accent-foreground: 240 20% 8%;
 
-    --muted: 0 30% 95%;
-    --muted-foreground: 0 30% 40%;
+    --muted: 240 8% 14%;
+    --muted-foreground: 250 8% 72%;
 
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 72% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 30% 85%;
-    --input: 0 30% 85%;
-    --ring: 0 90% 65%;
+    --border: 240 8% 18%;
+    --input: 240 8% 20%;
+    --ring: 351 82% 57%;
 
-    --radius: 0.5rem;
+    --radius: 0.9rem;
+    color-scheme: dark;
   }
 }
 
@@ -40,34 +42,53 @@
   * {
     @apply border-border;
   }
-  body {
-    @apply bg-background text-foreground;
+
+  html {
+    scroll-behavior: smooth;
   }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
   h1,
   h2,
   h3,
-  h4,
-  h5,
-  h6 {
-    @apply font-bold;
+  h4 {
+    font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 640;
+    letter-spacing: -0.035em;
+  }
+
+  h1 {
+    line-height: 0.92;
+  }
+
+  h2 {
+    line-height: 0.98;
+  }
+
+  h3,
+  h4 {
+    line-height: 1.15;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.28);
+    color: hsl(var(--foreground));
   }
 }
 
-.comic-border {
+.surface {
   position: relative;
-  border: 2px solid hsl(var(--border));
-  box-shadow:
-    0 4px 6px -1px rgba(0, 0, 0, 0.1),
-    0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  border-radius: var(--radius);
-  transition: all 0.3s ease;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.75rem;
+  background: hsl(var(--card));
 }
 
+.surface-hover:hover,
 .comic-border:hover {
-  box-shadow:
-    0 10px 15px -3px rgba(0, 0, 0, 0.1),
-    0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  transform: translateY(-2px);
+  border-color: hsl(var(--foreground) / 0.28);
 }
 
 .comic-panel {
@@ -75,28 +96,92 @@
   overflow: hidden;
 }
 
-.comic-panel::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: repeating-linear-gradient(
-    45deg,
-    rgba(0, 0, 0, 0.05),
-    rgba(0, 0, 0, 0.05) 10px,
-    transparent 10px,
-    transparent 20px
-  );
-  pointer-events: none;
+.comic-border {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
-/* 3D transformation utilities */
+.comic-panel::before {
+  content: none;
+}
+
+.comic-panel:hover::before {
+  transform: scaleY(1);
+}
+
+.kicker {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: hsl(var(--primary));
+}
+
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.signal-dot {
+  box-shadow: 0 0 0 0 hsl(var(--primary) / 0.6);
+  animation: signal-pulse 2.4s ease-out infinite;
+}
+
 .perspective-1000 {
   perspective: 1000px;
 }
 
 .transform-style-3d {
   transform-style: preserve-3d;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes signal-pulse {
+  0% {
+    box-shadow: 0 0 0 0 hsl(var(--primary) / 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px hsl(var(--primary) / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 hsl(var(--primary) / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .marquee-track,
+  .signal-dot {
+    animation: none !important;
+    transform: none !important;
+  }
 }

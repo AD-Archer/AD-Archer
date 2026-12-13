@@ -92,6 +92,15 @@ export type CodeSnippet = {
   markdown?: string;
 };
 
+export type Highlight = {
+  title: string;
+  detail: string;
+  image: string;
+  imageAlt: string;
+  href: string;
+  imageFit?: 'cover' | 'contain';
+};
+
 export type Skill = {
   name: string;
   icon: string;
@@ -138,6 +147,7 @@ export type Publication = {
   category: string;
   additionalCategories?: string[];
   id: string;
+  slug?: string;
   title: string;
   description: string;
   date?: string;
@@ -145,4 +155,6 @@ export type Publication = {
   link: string;
   image?: string;
   tags?: string[];
+  /** Video publications embed the YouTube player unless this is false. */
+  embed?: boolean;
 };

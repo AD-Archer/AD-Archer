@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { enabledProjects } from '@/lib/data';
+import { enabledProjects, publications } from '@/lib/data';
 
 type SitemapEntry = MetadataRoute.Sitemap[number];
 
@@ -51,5 +51,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     }));
 
-  return [...routes, ...projectRoutes];
+  const publicationRoutes: SitemapEntry[] = publications
+    .filter(publication => publication.slug)
+    .map(publication => ({
+      url: `${baseUrl}/publications/${publication.slug}`,
+      lastModified: publication.date ? new Date(publication.date) : new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    }));
+
+  return [...routes, ...projectRoutes, ...publicationRoutes];
 }

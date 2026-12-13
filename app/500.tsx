@@ -17,21 +17,20 @@ export const metadata = {
 
 export default function ServerError() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-[70vh] px-4 text-center">
-      <h1 className="text-6xl font-bold text-red-600 mb-4">500</h1>
-      <h2 className="text-3xl font-semibold mb-6">Server Error</h2>
-      <p className="text-lg text-gray-600 mb-8 max-w-md">
+    <div className="flex min-h-[70vh] flex-col items-center justify-center px-4 text-center">
+      <p className="kicker mb-4">Server</p>
+      <h1 className="mb-4 font-display text-6xl text-primary">500</h1>
+      <h2 className="mb-6 text-3xl">Server Error</h2>
+      <p className="mb-8 max-w-md text-lg text-muted-foreground">
         We apologize for the inconvenience. A server error has occurred. Our team has been notified
         and is working to fix the issue.
       </p>
       <div className="flex flex-col sm:flex-row gap-4">
-        <Button
-          onClick={() => window.location.reload()}
-          variant="outline"
-          className="flex items-center gap-2"
-        >
-          <RefreshCw className="h-4 w-4" />
-          Try Again
+        <Button asChild variant="outline" className="flex items-center gap-2">
+          <a href="">
+            <RefreshCw className="h-4 w-4" />
+            Try Again
+          </a>
         </Button>
         <Button asChild variant="default" className="flex items-center gap-2">
           <Link href="/">

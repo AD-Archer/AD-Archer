@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import Hero3D from '@/components/homepage/hero-3d';
+import Record from '@/components/homepage/record';
 import ProjectShowcase from '@/components/project-showcase';
 import SkillsSection from '@/components/homepage/skills-section';
-import GitHubStats from '@/components/github-stats';
 
 export const metadata: Metadata = {
   title: 'Antonio Archer | Full Stack Developer & AI Enthusiast',
@@ -32,7 +32,7 @@ export default function Home() {
         and technical writing
       </h1>
       <Hero3D />
-      <GitHubStats />
+      <Record />
       <ProjectShowcase />
       <SkillsSection />
     </div>
