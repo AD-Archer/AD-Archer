@@ -53,7 +53,8 @@ export default async function PublicationPage({ params }: { params: Promise<{ sl
     notFound();
   }
 
-  const videoId = publication.category === 'Video' ? youtubeId(publication.link) : null;
+  const sourceVideoId = youtubeId(publication.link);
+  const videoId = publication.embed === false ? null : sourceVideoId;
   const date = publication.date
     ? new Date(publication.date).toLocaleString('en-US', { month: 'long', year: 'numeric' })
     : '';
@@ -81,7 +82,12 @@ export default async function PublicationPage({ params }: { params: Promise<{ sl
           />
         </div>
       ) : publication.image ? (
-        <div className="relative mt-10 aspect-video max-w-4xl overflow-hidden bg-muted">
+        <a
+          href={publication.link}
+          target="_blank"
+          rel="noreferrer"
+          className="relative mt-10 block aspect-video max-w-4xl overflow-hidden bg-muted"
+        >
           <Image
             src={publication.image}
             alt={publication.title}
@@ -90,7 +96,7 @@ export default async function PublicationPage({ params }: { params: Promise<{ sl
             className="object-cover"
             priority
           />
-        </div>
+        </a>
       ) : null}
 
       <a
@@ -99,7 +105,7 @@ export default async function PublicationPage({ params }: { params: Promise<{ sl
         rel="noreferrer"
         className="mt-8 inline-block text-sm text-primary underline-offset-4 hover:underline"
       >
-        {videoId ? 'Watch on YouTube' : 'Read the original'}
+        {sourceVideoId ? 'Watch on YouTube' : 'Read the original'}
       </a>
     </article>
   );

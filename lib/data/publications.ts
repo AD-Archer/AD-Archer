@@ -67,5 +67,6 @@ export const publications: Publication[] = [
     tags: ['Video', 'Speech', 'Education', 'Graduation', 'Public Speaking'],
     image: '/images/publications/graduation.webp',
     category: 'Video',
+    embed: false,
   },
 ];

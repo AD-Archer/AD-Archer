@@ -155,4 +155,6 @@ export type Publication = {
   link: string;
   image?: string;
   tags?: string[];
+  /** Video publications embed the YouTube player unless this is false. */
+  embed?: boolean;
 };
