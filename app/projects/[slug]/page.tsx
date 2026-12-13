@@ -180,6 +180,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   if (project.github) availableTabs.push('github');
   if (project.changelog && project.changelog.length > 0) availableTabs.push('changelog');
   const defaultTab = availableTabs[0];
+  const eventPoster = project.tags?.includes('events');
+  const posterWidth = eventPoster ? 1920 : 1080;
+  const posterHeight = eventPoster ? 1080 : 810;
+  const posterClass = eventPoster
+    ? 'relative z-10 w-full bg-muted object-contain'
+    : 'relative z-10 w-full object-cover';
 
   return (
     <div className="min-h-screen">
@@ -210,9 +216,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                         <Image
                           src={project.image || '/placeholder.svg'}
                           alt={project.title}
-                          width={800}
-                          height={600}
-                          className="relative z-10 w-full object-cover"
+                          width={posterWidth}
+                          height={posterHeight}
+                          className={posterClass}
                           priority={true}
                           quality={85}
                           placeholder="blur"
@@ -230,9 +236,9 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                         <Image
                           src={project.image || '/placeholder.svg'}
                           alt={project.title}
-                          width={800}
-                          height={600}
-                          className="relative z-10 w-full object-cover"
+                          width={posterWidth}
+                          height={posterHeight}
+                          className={posterClass}
                         />
                       </Link>
                     ) : project.github ? (
@@ -246,18 +252,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                         <Image
                           src={project.image || '/placeholder.svg'}
                           alt={project.title}
-                          width={800}
-                          height={600}
-                          className="relative z-10 w-full object-cover"
+                          width={posterWidth}
+                          height={posterHeight}
+                          className={posterClass}
                         />
                       </Link>
                     ) : (
                       <Image
                         src={project.image || '/placeholder.svg'}
                         alt={project.title}
-                        width={800}
-                        height={600}
-                        className="relative z-10 w-full object-cover"
+                        width={posterWidth}
+                        height={posterHeight}
+                        className={posterClass}
                       />
                     )}
                   </div>
