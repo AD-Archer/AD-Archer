@@ -31,7 +31,7 @@ function ProjectShowcase() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <p className="kicker mb-3">03 / Selected work</p>
+            <p className="kicker mb-3">Selected work</p>
             <h2 className="mb-4 text-4xl md:text-6xl">Featured Projects</h2>
             <p className="max-w-[640px] text-muted-foreground">
               Check out some of my best work. These projects showcase my skills in building modern

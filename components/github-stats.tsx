@@ -7,14 +7,13 @@ import { Github, ImageOff } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useState } from 'react';
-import { useTheme } from 'next-themes';
 
-function statSources(dark: boolean) {
-  const title = dark ? 'F2643A' : 'B3451C';
-  const text = dark ? 'F4EFE4' : '161C1A';
-  const icon = dark ? '3CB89A' : '0F6E62';
-  const bg = dark ? '161C19' : 'FFFdf8';
-  const muted = dark ? 'C4BDB0' : '4A5550';
+function statSources() {
+  const title = 'EC3750';
+  const text = 'F6F4EF';
+  const icon = '8ED3DC';
+  const bg = '16161D';
+  const muted = 'A7A3B0';
 
   return [
     {
@@ -98,9 +97,8 @@ function GithubProfileCard() {
 }
 
 function GithubStats() {
-  const { resolvedTheme } = useTheme();
-  const STATS = statSources(resolvedTheme === 'dark');
-  const [failed, setFailed] = useState<boolean[]>(() => statSources(false).map(() => false));
+  const STATS = statSources();
+  const [failed, setFailed] = useState<boolean[]>(() => STATS.map(() => false));
   const failCount = failed.filter(Boolean).length;
   const allFailed = failCount === STATS.length;
 
@@ -123,7 +121,7 @@ function GithubStats() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <p className="kicker mb-3">02 / In the open</p>
+            <p className="kicker mb-3">In the open</p>
             <h2 className="mb-4 text-4xl md:text-6xl">GitHub Activity</h2>
             <p className="max-w-[640px] text-muted-foreground">
               Check out my open source contributions and coding activity on GitHub.

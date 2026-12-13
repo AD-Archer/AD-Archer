@@ -14,17 +14,49 @@ export default function ContactPage() {
 
   return (
     <div className="container px-4 py-16 md:px-6 md:py-24">
-      <div className="mb-12 flex flex-col items-start">
+      <div className="mb-10 grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_240px]">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="relative"
         >
           <p className="kicker mb-3">Contact</p>
           <h1 className="mb-4 text-5xl text-foreground md:text-7xl">Get In Touch</h1>
           <p className="max-w-[640px] text-lg text-muted-foreground">
             Have a project in mind, want to collaborate, or hire? Feel free to reach out!
+          </p>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+          className="flex flex-col items-start"
+        >
+          <div className="relative h-48 w-40 overflow-hidden rounded-3xl border border-white/10 md:h-56 md:w-48">
+            <Image
+              src="/images/antonioarcher.webp"
+              alt="Antonio Archer"
+              fill
+              sizes="192px"
+              className="object-cover"
+              priority
+            />
+          </div>
+          <motion.a
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            href="https://s.blinq.me/z9wgm5sYJfBo43d4NS0y?n=Antonio&bs=iw&ida_v=control"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            aria-label="Add Antonio Archer to your contacts"
+          >
+            <IdCard className="h-4 w-4" />
+            <span>Add Me To Your Contacts</span>
+          </motion.a>
+          <p className="mt-2 max-w-sm text-xs text-muted-foreground md:text-sm">
+            Save my digital card so you always have my latest details.
           </p>
         </motion.div>
       </div>
@@ -44,40 +76,6 @@ export default function ContactPage() {
           </Alert>
         </motion.div>
       )}
-
-      {/* Profile Image - Centered */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.5, delay: 0.2 }}
-        className="mb-8 flex w-full flex-col items-start md:mb-10"
-      >
-        <div className="relative h-48 w-40 overflow-hidden border border-border md:h-64 md:w-52">
-          <Image
-            src="/images/antonioarcher.webp"
-            alt="Antonio Archer"
-            fill
-            sizes="(max-width: 768px) 192px, 256px"
-            className="object-cover"
-            priority
-          />
-        </div>
-        {/* Add Me To Contacts Button */}
-        <motion.a
-          whileHover={{ scale: 1.03, rotate: -1 }}
-          whileTap={{ scale: 0.97 }}
-          href="https://s.blinq.me/z9wgm5sYJfBo43d4NS0y?n=Antonio&bs=iw&ida_v=control"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group mt-6 inline-flex items-center gap-2 bg-primary px-7 py-3 text-sm font-medium tracking-wide text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:text-base"
-          aria-label="Add Antonio Archer to your contacts"
-        >
-          <IdCard className="h-4 w-4" />
-          <span>Add Me To Your Contacts</span>
-          <span className="ml-1 opacity-0 group-hover:opacity-100 transition-opacity">→</span>
-        </motion.a>
-        <p className="mt-2 max-w-sm text-xs text-muted-foreground md:text-sm">Save my digital card so you always have my latest details.</p>
-      </motion.div>
 
       {/* Two-column layout for form and contact info */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">

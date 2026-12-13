@@ -17,7 +17,7 @@ export async function GET(req: Request) {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'flex-end',
-          background: '#0d1210',
+          background: '#0c0c10',
           color: 'white',
           position: 'relative',
           fontFamily: 'sans-serif',
@@ -43,7 +43,7 @@ export async function GET(req: Request) {
         <div style={{ padding: 64 }}>
           <div style={{ fontSize: 56, fontWeight: 800, lineHeight: 1.1 }}>{title}</div>
           {subtitle && (
-            <div style={{ marginTop: 8, fontSize: 28, color: '#f2643a' }}>{subtitle}</div>
+            <div style={{ marginTop: 8, fontSize: 28, color: '#ec3750' }}>{subtitle}</div>
           )}
           <div style={{ marginTop: 24, fontSize: 20, color: '#c4bdb0' }}>antonioarcher.com</div>
         </div>

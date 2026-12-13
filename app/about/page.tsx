@@ -33,9 +33,7 @@ export default function AboutPage() {
           className="relative"
         >
           <div className="relative mx-auto max-w-[360px]">
-            <div className="absolute -left-3 -top-3 h-12 w-12 border-l-2 border-t-2 border-primary" aria-hidden />
-            <div className="absolute -bottom-3 -right-3 h-12 w-12 border-b-2 border-r-2 border-primary" aria-hidden />
-            <div className="relative aspect-[4/5] overflow-hidden border border-border bg-card">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-white/10 bg-card">
               <Image
                 src="/images/antonioarcher.webp"
                 alt="Antonio Archer"
@@ -46,9 +44,6 @@ export default function AboutPage() {
               />
             </div>
           </div>
-          <span className="absolute right-6 top-8 bg-primary px-2 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-primary-foreground">
-            Hello
-          </span>
         </motion.div>
 
         <motion.div

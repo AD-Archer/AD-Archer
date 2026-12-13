@@ -23,16 +23,12 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-7">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              <span className="relative grid h-9 w-9 place-items-center border border-foreground/15 font-mono text-[11px]">
-                <span className="absolute left-0 top-0 h-1.5 w-1.5 bg-primary" aria-hidden />
-                AA
-              </span>
-              <span className="font-display text-2xl tracking-tight">
-                Antonio <span className="italic text-primary">Archer</span>
-              </span>
+              <span className="h-2 w-2 rounded-full bg-primary" aria-hidden />
+              <span className="font-display text-2xl tracking-tight">Antonio Archer</span>
             </Link>
             <p className="mt-4 max-w-md text-muted-foreground">
               Software developer specializing in modern web technologies and creative solutions.
+              Teen Engineering Fellow at Hack Club.
             </p>
             <div className="mt-6 flex items-center gap-2">
               {socials.map(item => {
@@ -55,7 +51,7 @@ export default function Footer() {
           </div>
 
           <div className="md:col-span-5 md:justify-self-end">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary">Index</h2>
+            <h2 className="text-sm font-medium text-primary">Index</h2>
             <ul className="mt-4 grid grid-cols-2 gap-x-8 gap-y-2">
               {links.map(item => (
                 <li key={item.href}>
@@ -71,9 +67,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-border pt-6 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-2 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {new Date().getFullYear()} Antonio Archer. All rights reserved.</p>
-          <p>Philadelphia · DevOps &amp; AI</p>
+          <p>Philadelphia · Hack Club</p>
         </div>
       </div>
     </footer>

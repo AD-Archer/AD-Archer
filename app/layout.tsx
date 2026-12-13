@@ -1,6 +1,6 @@
 import type React from 'react';
 import type { Metadata } from 'next';
-import { Fraunces, IBM_Plex_Mono, Outfit } from 'next/font/google';
+import { Bricolage_Grotesque, IBM_Plex_Mono, Outfit } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
@@ -19,7 +19,7 @@ const outfit = Outfit({
   display: 'swap',
 });
 
-const fraunces = Fraunces({
+const display = Bricolage_Grotesque({
   subsets: ['latin'],
   variable: '--font-display',
   display: 'swap',
@@ -85,7 +85,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         {/* Site-level structured data */}
         <Script
@@ -147,8 +147,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <link rel="icon" href="/logo.webp" type="image/webp" />
       </head>
-      <body className={`${outfit.variable} ${fraunces.variable} ${plex.variable} font-sans bg-background text-foreground`}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+      <body className={`${outfit.variable} ${display.variable} ${plex.variable} font-sans bg-background text-foreground`}>
+        <ThemeProvider attribute="class" forcedTheme="dark" enableSystem={false} disableTransitionOnChange>
           <MotionProvider>
             <ChatProvider>
               <PlausibleAnalytics />
