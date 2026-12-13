@@ -29,10 +29,10 @@ export const hackClubPrograms: HackClubProgram[] = [
     name: 'Stardance',
     role: 'Organizer',
     href: 'https://stardance.hackclub.com',
-    image: '/images/programs/stardance.jpg',
-    imageAlt: 'A field of stars crossed by one red arc',
+    image: '/images/programs/stardance.webp',
+    imageAlt: 'Hack Club Stardance Challenge title card',
     summary:
-      'Online hackathon with NASA, AMD, and GitHub. Managed a 40-person review team and helped fulfill prizes for teens worldwide.',
+      'Online challenge I organized with NASA, AMD, and GitHub. I managed a 40-person review team and helped fulfill prizes for teens worldwide.',
     detail: 'NASA · AMD · GitHub',
     stats: [
       { value: '83,000', label: 'teens' },
