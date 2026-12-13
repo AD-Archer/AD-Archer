@@ -1,3 +1,5 @@
+import type { Highlight } from './data/types';
+
 // Re-export all types
 export * from './data/types';
 
@@ -12,3 +14,28 @@ export * from './data/programs';
 export * from './data/projects';
 export * from './data/publications';
 export * from './data/utils';
+
+// The homepage shows the first three of these. Add, remove, or reorder them here.
+export const highlights: Highlight[] = [
+  {
+    title: 'Phantom',
+    detail: 'Lead organizer. A 3-day coding escape room for teens.',
+    image: '/images/programs/phantom.jpg',
+    imageAlt: 'Ink floor plan of a row house with a red thread through the rooms',
+    href: 'https://phantom.hackclub.com',
+  },
+  {
+    title: 'Valedictorian speech',
+    detail: 'Belmont Charter High School, 2024',
+    image: '/images/publications/graduation.webp',
+    imageAlt: 'Antonio Archer giving the valedictorian speech at Belmont Charter High School',
+    href: 'https://www.youtube.com/watch?v=Y8GJvQwy790',
+  },
+  {
+    title: 'Headgame',
+    detail: 'A party game played from your phone',
+    image: 'https://headgame.adarcher.app/images/logo.png',
+    imageAlt: 'Headgame logo',
+    href: '/projects/headgame',
+  },
+];

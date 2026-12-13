@@ -19,7 +19,7 @@ export default function Hero3D() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg">
-              <Link href="/#programs">Hack Club programs</Link>
+              <Link href="/#highlights">Highlights</Link>
             </Button>
             <Button asChild size="lg" variant="outline">
               <Link href="/projects">View Projects</Link>

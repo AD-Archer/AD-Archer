@@ -56,9 +56,8 @@ export default function Header() {
         aria-hidden
       />
       <div className="container flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="group flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-          <span className="h-2 w-2 rounded-full bg-primary" aria-hidden />
-          <span className="font-display text-lg leading-none tracking-tight">Antonio Archer</span>
+        <Link href="/" className="font-display text-lg leading-none tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+          Antonio Archer
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">

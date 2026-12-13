@@ -92,6 +92,14 @@ export type CodeSnippet = {
   markdown?: string;
 };
 
+export type Highlight = {
+  title: string;
+  detail: string;
+  image: string;
+  imageAlt: string;
+  href: string;
+};
+
 export type Skill = {
   name: string;
   icon: string;

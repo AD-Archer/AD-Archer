@@ -1,7 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Mail, FileText } from 'lucide-react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { jobs, education, certifications } from '@/lib/data';
 import { CompanyLink } from '@/components/company-link';
 
@@ -15,49 +14,8 @@ export default function AboutPage() {
         </p>
       </div>
 
-      <figure className="border-y border-border">
-        <div className="relative h-[70vh] min-h-[420px]">
-          <Image
-            src="/images/publications/graduation.webp"
-            alt="Antonio Archer giving the valedictorian speech at Belmont Charter High School"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-[center_30%]"
-          />
-        </div>
-        <figcaption className="container flex flex-col gap-3 px-4 py-6 md:flex-row md:items-end md:justify-between md:px-6">
-          <div>
-            <p className="text-2xl tracking-tight md:text-3xl">Valedictorian, class of 2024</p>
-            <p className="mt-1 text-sm text-muted-foreground">Belmont Charter High School</p>
-          </div>
-          <a
-            href="https://www.youtube.com/watch?v=Y8GJvQwy790"
-            target="_blank"
-            rel="noreferrer"
-            className="text-sm text-primary underline-offset-4 hover:underline"
-          >
-            Watch the speech
-          </a>
-        </figcaption>
-      </figure>
-
-      <div className="container px-4 py-16 md:px-6 md:py-24">
-        <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-2">
-          <figure>
-            <div className="relative aspect-[4/5] max-w-[420px] overflow-hidden">
-              <Image
-                src="/images/antonioarcher.webp"
-                alt="Antonio Archer"
-                fill
-                sizes="(max-width: 768px) 100vw, 420px"
-                className="object-cover"
-              />
-            </div>
-            <figcaption className="mt-3 text-sm text-muted-foreground">Philadelphia, PA</figcaption>
-          </figure>
-
-          <div className="space-y-6">
+      <div className="container px-4 pb-16 md:px-6 md:pb-24">
+        <div className="max-w-2xl space-y-6">
             <div>
               <h2 className="mb-4 text-4xl">Antonio Archer</h2>
               <p className="mb-4 text-muted-foreground">
@@ -86,7 +44,6 @@ export default function AboutPage() {
                 </Link>
               </Button>
             </div>
-          </div>
         </div>
 
         <h2 className="mb-8 mt-20 text-4xl md:text-5xl">My Journey</h2>
