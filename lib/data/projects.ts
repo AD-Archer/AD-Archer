@@ -58,7 +58,8 @@ export const projects: Project[] = [
     tags: ['events'],
     slug: 'stardance',
     link: 'https://stardance.hackclub.com',
-    featured: false,
+    featured: true,
+    featuredPriority: 2,
     features: [
       'Organized the online Stardance Challenge',
       'NASA, AMD, and GitHub backed the event',
@@ -83,8 +84,7 @@ export const projects: Project[] = [
     slug: 'headgame',
     link: 'https://headgame.adarcher.app/',
     github: 'https://github.com/AD-Archer/headgame',
-    featured: true,
-    featuredPriority: 1,
+    featured: false,
     features: [
       'Multiplayer party game played via mobile or laptop',
       'Custom categories and inside joke support',
@@ -451,8 +451,8 @@ export const projects: Project[] = [
     slug: 'archer-health',
     link: 'https://health.adarcher.app/',
     github: 'https://github.com/AD-Archer/archer-health',
+    disabled: true,
     featured: false,
-    featuredPriority: 2,
     gallery: [
       {
         src: '/images/projects/archer-health/dashboard.webp',
@@ -561,8 +561,7 @@ export const projects: Project[] = [
     slug: 'philly-social',
     link: 'https://phillysocial.adarcher.app/',
     github: 'https://github.com/AD-Archer/PhillySocial',
-    featured: true,
-    featuredPriority: 3,
+    featured: false,
     gallery: [
       {
         src: '/images/projects/philly-social/home.webp',
