@@ -16,7 +16,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "next dev",
-    "build": "node optimize-images.js && next build",
+    "build": "node optimize-images.js && node check-images.mjs && next build",
     "prebuild": "node optimize-images.js",
     "start": "next start",
     "lint": "ESLINT_USE_FLAT_CONFIG=false eslint . --ext .js,.jsx,.ts,.tsx",
@@ -24,7 +24,8 @@
     "type-check": "tsc --noEmit",
     "format": "prettier --write .",
     "lint-staged": "lint-staged",
-    "optimize-images": "node optimize-images.js"
+    "optimize-images": "node optimize-images.js",
+    "check-images": "node check-images.mjs"
   },
   "dependencies": {
     "@emotion/is-prop-valid": "latest",

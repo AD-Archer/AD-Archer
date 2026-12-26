@@ -353,7 +353,7 @@ export const projects: Project[] = [
         caption: 'Personalized hydration dashboard with daily goals and progress tracking',
       },
       {
-        src: '/images/projects/archer-aqua/mobile-achievements.webp',
+        src: '/images/projects/archer-aqua/mobile-awards.webp',
         alt: 'Achievement System',
         caption: 'Gamified achievement system to encourage consistent hydration habits',
       },

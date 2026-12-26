@@ -46,7 +46,13 @@ async function optimizeImages(dir) {
         // Skip if output path would be the same as input (already webp)
         if (outputPath === filePath) {
           console.log(`⏭️  Skipping ${file.name} (already WebP format)`);
-          return { optimizedCount, totalSaved };
+          continue;
+        }
+
+        // A WebP version is already there, so leave it alone
+        if (fs.existsSync(outputPath)) {
+          console.log(`⏭️  Skipping ${file.name} (WebP version exists)`);
+          continue;
         }
 
         try {
@@ -61,12 +67,12 @@ async function optimizeImages(dir) {
 
           console.log(`✅ Optimized to ${newSizeInMB.toFixed(2)}MB (${((savedBytes / stats.size) * 100).toFixed(1)}% reduction)`);
 
-          // Replace original if optimization saved at least 30%
+          // Keep the WebP version if it saved at least 30%. The original always stays, because
+          // pages may point at it.
           if (newStats.size < stats.size * 0.7) {
-            fs.unlinkSync(filePath);
             optimizedCount++;
             totalSaved += savedMB;
-            console.log(`💾 Replaced original with optimized version`);
+            console.log(`💾 Added WebP version next to the original`);
           } else {
             fs.unlinkSync(outputPath);
             console.log(`⏭️  Kept original (insufficient size reduction)`);
