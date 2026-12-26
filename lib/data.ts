@@ -21,7 +21,7 @@ export const highlights: Highlight[] = [
     title: 'Phantom',
     detail: 'Lead organizer. A 3-day coding escape room for teens.',
     // Other Phantom still: /images/programs/phantom-wordmark.jpg
-    image: '/images/programs/phantom-hero.jpg',
+    image: '/images/programs/phantom-hero.webp',
     imageAlt: 'Hack Club Phantom poster with the Liberty Bell',
     href: '/projects/phantom',
     imageFit: 'contain',

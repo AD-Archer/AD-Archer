@@ -14,7 +14,7 @@ export const hackClubPrograms: HackClubProgram[] = [
     name: 'Phantom',
     role: 'Lead Organizer',
     href: 'https://phantom.hackclub.com',
-    image: '/images/programs/phantom-hero.jpg',
+    image: '/images/programs/phantom-hero.webp',
     imageAlt: 'Hack Club Phantom poster with the Liberty Bell',
     summary:
       'Built the program platform and ran the event end to end, from cold outreach and invoices to a 3-day in-person coding escape room.',

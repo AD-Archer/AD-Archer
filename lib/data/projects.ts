@@ -8,7 +8,7 @@ export const projects: Project[] = [
     title: 'Phantom',
     description:
       'Hack Club hackathon I lead. Teens build for 50 hours, then fly to a 3-day coding escape room in Philadelphia.',
-    image: '/images/programs/phantom-hero.jpg',
+    image: '/images/programs/phantom-hero.webp',
     tags: ['events'],
     slug: 'phantom',
     link: 'https://phantom.hackclub.com',
