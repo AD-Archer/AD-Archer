@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Mail, FileText } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { jobs, education, certifications } from '@/lib/data';
 import { CompanyLink } from '@/components/company-link';
@@ -15,7 +16,18 @@ export default function AboutPage() {
       </div>
 
       <div className="container px-4 pb-16 md:px-6 md:pb-24">
-        <div className="max-w-2xl space-y-6">
+        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
+          <div className="relative aspect-[4/5] w-full max-w-[20rem] overflow-hidden rounded-lg lg:order-last">
+            <Image
+              src="/images/antonioarcher.webp"
+              alt="Antonio Archer"
+              fill
+              priority
+              sizes="20rem"
+              className="object-cover"
+            />
+          </div>
+          <div className="max-w-2xl space-y-6">
             <div>
               <h2 className="mb-4 text-4xl">Antonio Archer</h2>
               <p className="mb-4 text-muted-foreground">
@@ -44,6 +56,7 @@ export default function AboutPage() {
                 </Link>
               </Button>
             </div>
+          </div>
         </div>
 
         <h2 className="mb-8 mt-20 text-4xl md:text-5xl">My Journey</h2>

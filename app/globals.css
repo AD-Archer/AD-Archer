@@ -136,6 +136,27 @@
   animation: signal-pulse 2.4s ease-out infinite;
 }
 
+/* The WebGL scene sits behind its section's content. Drawn headings hide only their HTML color. */
+.scene-host {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scene-host canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  image-rendering: pixelated;
+}
+
+[data-printed] [data-paint] {
+  color: transparent;
+}
+
 .perspective-1000 {
   perspective: 1000px;
 }

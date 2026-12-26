@@ -63,7 +63,7 @@ export const publications: Publication[] = [
       'Valedictorian graduation speech from Belmont Charter High School Class of 2024, focusing on leadership, resilience, community, and future-ready education goals.',
     date: '2024-06-13',
     publisher: 'Belmont Charter Events Live',
-    link: 'https://www.youtube.com/watch?v=Y8GJvQwy790',
+    link: 'https://www.youtube.com/watch?v=Y8GJvQwy790&t=2635',
     tags: ['Video', 'Speech', 'Education', 'Graduation', 'Public Speaking'],
     image: '/images/publications/graduation.webp',
     category: 'Video',

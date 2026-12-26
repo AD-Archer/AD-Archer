@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Hero3D from '@/components/homepage/hero-3d';
+import Hall from '@/components/homepage/hall';
 import Record from '@/components/homepage/record';
 import ProjectShowcase from '@/components/project-showcase';
 import SkillsSection from '@/components/homepage/skills-section';
@@ -31,7 +31,7 @@ export default function Home() {
         Antonio Archer portfolio showcasing full-stack development, DevOps engineering, AI projects,
         and technical writing
       </h1>
-      <Hero3D />
+      <Hall />
       <Record />
       <ProjectShowcase />
       <SkillsSection />
